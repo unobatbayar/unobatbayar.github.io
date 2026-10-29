@@ -32,7 +32,7 @@
   align-items: center;
   display: grid;
   gap: clamp(0.45rem, 1.2vw, 0.8rem);
-  grid-template-columns: 1fr auto auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   padding: clamp(0.55rem, 1.2vw, 0.9rem);
 }
 
@@ -95,7 +95,12 @@
 }
 
 .desktopSetup {
-  display: contents;
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(0.45rem, 1.2vw, 0.8rem);
+  justify-content: flex-end;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .settingsButton,
@@ -243,15 +248,27 @@
 
 .pill,
 .actions button,
+.choiceButton,
+.settingsButton,
+.revisionButton,
+.soundToggle {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pill,
+.actions button,
 .choiceButton {
   border: 3px solid #231942;
   box-shadow: 4px 4px 0 #231942;
   cursor: pointer;
   font-weight: 950;
+  position: relative;
   transition:
     transform 140ms ease,
     box-shadow 140ms ease,
     filter 140ms ease;
+  z-index: 1;
 }
 
 .pill,
@@ -617,12 +634,11 @@
 
 @media (max-width: 860px) {
   .studyShell {
-    align-content: start;
-    grid-template-rows: auto minmax(0, 1fr);
+    display: flex;
+    flex-direction: column;
     height: 100dvh;
     min-height: 100dvh;
-    overflow-x: hidden;
-    overflow-y: auto;
+    overflow: hidden;
     padding-left: max(0.45rem, env(safe-area-inset-left));
     padding-right: max(0.45rem, env(safe-area-inset-right));
   }
@@ -636,13 +652,14 @@
 
   .topBar {
     align-items: center;
+    flex: none;
     grid-template-columns: minmax(0, 1fr) auto;
   }
 
   .headerCharm,
   .desktopSetup,
   .statsStrip {
-    display: none;
+    display: none !important;
   }
 
   .settingsButton,
@@ -676,34 +693,68 @@
   }
 
   .studyStage {
-    grid-template-rows: auto auto auto auto;
-    min-height: auto;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: clamp(0.4rem, 1vh, 0.7rem);
+    grid-template-rows: none;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
   }
 
   .quizCard {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: clamp(0.45rem, 1vw, 0.8rem);
+    grid-template-columns: none;
     grid-template-rows: none;
+    min-height: 0;
   }
 
   .questionPanel {
-    min-height: 15rem;
+    flex: none;
+    min-height: 12rem;
     overflow: visible;
   }
 
   .choiceGrid {
+    display: flex;
+    flex: none;
+    flex-direction: column;
     gap: 0.55rem;
     grid-template-rows: none;
+    position: relative;
+    z-index: 2;
   }
 
   .choiceButton {
     align-items: center;
     display: flex;
+    flex: none;
     min-height: 3.75rem;
     overflow: visible;
+    pointer-events: auto;
+    width: 100%;
+  }
+
+  .actions {
+    flex: none;
+    padding-bottom: max(0.25rem, env(safe-area-inset-bottom));
+    position: relative;
+    z-index: 2;
   }
 
   .feedback {
     max-height: none;
+  }
+
+  .settingsBackdrop,
+  .revisionBackdrop {
+    position: fixed;
   }
 }
 

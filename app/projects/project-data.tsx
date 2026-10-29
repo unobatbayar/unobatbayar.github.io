@@ -86,7 +86,7 @@ export const personalProjects: Project[] = [
       "Japanese learning flashcard game by unobatbayar for JLPT grammar, kanji, and vocabulary practice.",
     tools: ["Next.js", "TypeScript", "Tailwind CSS"],
     url: "/learn-japanese",
-    thumbnail: "/projects/jlpt-flashcard-quest.svg",
+    thumbnail: "/learn-japanese/icon.png",
   },
   /*
   {

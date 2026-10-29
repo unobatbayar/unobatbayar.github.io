@@ -247,14 +247,24 @@ export function FlashcardGame() {
 
   useEffect(() => {
     const root = document.documentElement;
-    const previousMinWidth = root.style.minWidth;
-    const previousOverflowX = root.style.overflowX;
+    const { body } = document;
+    const previous = {
+      rootMinWidth: root.style.minWidth,
+      rootOverflow: root.style.overflow,
+      bodyOverflow: body.style.overflow,
+      bodyOverscroll: body.style.overscrollBehavior,
+    };
+
     root.style.minWidth = "0";
-    root.style.overflowX = "hidden";
+    root.style.overflow = "hidden";
+    body.style.overflow = "hidden";
+    body.style.overscrollBehavior = "none";
 
     return () => {
-      root.style.minWidth = previousMinWidth;
-      root.style.overflowX = previousOverflowX;
+      root.style.minWidth = previous.rootMinWidth;
+      root.style.overflow = previous.rootOverflow;
+      body.style.overflow = previous.bodyOverflow;
+      body.style.overscrollBehavior = previous.bodyOverscroll;
     };
   }, []);
 
