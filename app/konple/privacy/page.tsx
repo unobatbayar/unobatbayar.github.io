@@ -1,6 +1,7 @@
 ﻿// pages/privacy-policy.tsx
 
 import React from 'react';
+import { githubIssues } from "app/config";
 
 const PrivacyPolicyPage = () => {
     return (
@@ -64,7 +65,7 @@ const PrivacyPolicyPage = () => {
             <p><strong>Children’s Privacy</strong></p>
             <div>
                 <p>
-                    These Services do not address anyone under the age of 13. I do not knowingly collect personally identifiable information from children under 13 years of age. In the case I discover that a child under 13 has provided me with personal information, I immediately delete this from our servers. If you are a parent or guardian and you are aware that your child has provided us with personal information, please contact me so that I will be able to do the necessary actions.
+                    These Services do not address anyone under the age of 13. I do not knowingly collect personally identifiable information from children under 13 years of age. In the case I discover that a child under 13 has provided me with personal information, I immediately delete this from our servers. If you are a parent or guardian and you are aware that your child has provided us with personal information, please open a <a href={githubIssues} target="_blank" rel="noopener noreferrer">GitHub issue</a> so that I will be able to do the necessary actions.
                 </p>
             </div>
 
@@ -76,7 +77,7 @@ const PrivacyPolicyPage = () => {
 
             <p><strong>Contact Us</strong></p>
             <p>
-                If you have any questions or suggestions about my Privacy Policy, do not hesitate to <a href="https://x.com/unoryas" target="_blank" rel="noopener noreferrer">contact me</a>.
+                Need help with Konple? Open a <a href={githubIssues} target="_blank" rel="noopener noreferrer">GitHub issue</a>.
             </p>
 
             <p>

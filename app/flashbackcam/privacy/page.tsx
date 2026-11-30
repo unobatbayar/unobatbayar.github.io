@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { githubIssues } from "app/config";
 
 export const metadata: Metadata = {
   title: "Flashback Cam Privacy Policy",
@@ -62,9 +63,9 @@ export default function FlashbackCamPrivacyPage() {
 
       <h2>Contact</h2>
       <p>
-        Questions about this policy:{" "}
-        <a href="https://x.com/unoryas" target="_blank" rel="noopener noreferrer">
-          @unoryas
+        Need help with Flashback Cam? Open a{" "}
+        <a href={githubIssues} target="_blank" rel="noopener noreferrer">
+          GitHub issue
         </a>
         .
         Related: <Link href="/flashbackcam/support">Support</Link>,{" "}

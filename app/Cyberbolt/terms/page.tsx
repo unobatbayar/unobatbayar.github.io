@@ -1,4 +1,5 @@
 ﻿import React from 'react';
+import { githubIssues } from "app/config";
 import { pageSocialMetadata } from "../../lib/social-metadata";
 
 export const metadata = pageSocialMetadata({
@@ -71,7 +72,7 @@ const TermsAndConditionsPage = () => {
 
             <p><strong>Contact Us</strong></p>
             <p>
-                If you have any questions or suggestions about my Terms and Conditions, do not hesitate to <a href="https://x.com/unoryas" target="_blank" rel="noopener noreferrer">contact me</a>.
+                Need help with Cyber Bolt? Open a <a href={githubIssues} target="_blank" rel="noopener noreferrer">GitHub issue</a>.
             </p>
 
             <p>

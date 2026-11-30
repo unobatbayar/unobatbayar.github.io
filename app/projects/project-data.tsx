@@ -80,76 +80,59 @@ export const workProjects: Project[] = [
 
 export const personalProjects: Project[] = [
   {
-    title: "JLPT Flashcard Quest",
+    title: "Refill: Home Supplies",
     year: 2026,
-    description:
-      "Japanese learning flashcard game by unobatbayar for JLPT grammar, kanji, and vocabulary practice.",
-    tools: ["Next.js", "TypeScript", "Tailwind CSS"],
-    url: "/learn-japanese",
-    thumbnail: "/learn-japanese/icon.png",
-  },
-  /*
-  {
-    title: "Flashback Cam: Retro Digicam",
-    year: 2026,
-    description:
-      "Retro digicam and film camera for iPhone. Live looks on the device, a date stamp, and no cloud.",
-    tools: ["Swift", "SwiftUI", "Xcode"],
-    url: "/flashbackcam",
-    thumbnail: "/flashbackcam/icon.png",
-  },
-  {
-    title: "Refill - Home Supplies",
-    year: 2026,
-    description:
-      "Household consumables tracker. Exact specs, reminders, and a one-time unlock.",
+    description: "Never forget filters and bulbs.",
     tools: ["Swift", "SwiftUI", "Xcode"],
     url: "/refill",
-    thumbnail: "/refill/icon.png",
+    thumbnail: "/projects/icons/refill.png",
   },
-  */
   {
-    title: "Scanly - Scan food & beauty barcodes",
+    title: "JLPT Flashcard Quest",
     year: 2026,
-    description:
-      "Barcode scanner for food and beauty products. Health score (0-100), ingredients, additives, and price estimates. Built for Mongolia.",
-    tools: ["Flutter"],
-    url: "https://www.scanly.mn/",
-    thumbnail: "/projects/scanly.jpg",
+    description: "Kanji and vocabulary quiz, N5 to N1.",
+    tools: ["Swift", "SwiftUI", "Xcode"],
+    url: "/flashcardquest",
+    thumbnail: "/projects/icons/jlpt-flashcard-quest.png",
   },
   {
-    title: "Progress Clock - A New Way to Experience Time",
+    title: "Scanly.mn: Хүнс, гоо сайхан",
+    year: 2026,
+    description: "Scan a food or beauty barcode and see the score.",
+    tools: ["Flutter"],
+    url: "https://apps.apple.com/us/app/id6783279944",
+    thumbnail: "/projects/icons/scanly.png",
+  },
+  {
+    title: "Progress Clock",
     year: 2023,
-    description:
-      "A clock that shows the day, week, month, year, and life as progress.",
+    description: "Week, month, and year as progress.",
     tools: ["Swift", "SwiftUI", "Xcode"],
     url: "/ProgressClock",
-    thumbnail: "/projects/progress-clock.jpg",
+    thumbnail: "/projects/icons/progress-clock.png",
   },
   {
     title: "Metronome Glow",
     year: 2021,
-    description:
-      "iOS metronome with glow visuals, sound, and subtle vibration for practice timing.",
+    description: "Keep time with glow, sound, and a light pulse.",
     tools: ["Swift", "SwiftUI", "Xcode"],
     url: "/Metronome",
-    thumbnail: "/projects/metronome-glow.jpg",
+    thumbnail: "/projects/icons/metronome-glow.png",
   },
   {
-    title: "Cyber Bolt - Arcade Game",
+    title: "Anomalor - Password Manager",
     year: 2020,
-    description: "3D arcade game for iOS and Android.",
-    tools: ["Unity", "C#"],
-    url: "/Cyberbolt",
-    thumbnail: "/projects/cyber-bolt.jpg",
-  },
-  {
-    title: "Anomalor - Password generator and vault",
-    year: "2021–2026",
-    description:
-      "On-device password generator and optional encrypted vault for iPhone and Mac.",
+    description: "Password generator, vault, and AutoFill.",
     tools: ["Swift", "SwiftUI", "Xcode"],
     url: "/Anomalor",
-    thumbnail: "/projects/anomalor.jpg",
+    thumbnail: "/projects/icons/anomalor.png",
+  },
+  {
+    title: "Cyber Bolt",
+    year: 2020,
+    description: "Endless-runner arcade game. Set the highest score.",
+    tools: ["Unity", "C#"],
+    url: "/Cyberbolt",
+    thumbnail: "/projects/icons/cyber-bolt.png",
   },
 ];

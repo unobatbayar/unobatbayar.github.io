@@ -26,19 +26,18 @@ const storageKey = "language-preference";
 export const translations = {
   en: {
     nav: {
-      experience: "exp",
+      experience: "experience",
       projects: "projects",
-      japanese: "japanese",
       blog: "blog",
     },
     home: {
       aboutLabel: "about",
       headline: "Hi, I'm Usukhbayar.",
-      intro: "I currently work at ODIN Tech Lab, building frontend-only products.",
+      intro: "I currently work at ODIN Tech Lab, building products with AI.",
       about:
         "Before this, I worked on electronic music instrument apps at Yamaha.",
       contactLabel: "contact",
-      contactAction: "say hi on x",
+      contactAction: "Message me on X",
       galaxyTitle: "Try out my Apps!",
       galaxyHint: "Each app icon opens one of my apps.",
     },
@@ -90,17 +89,16 @@ export const translations = {
     nav: {
       experience: "туршлага",
       projects: "төслүүд",
-      japanese: "япон хэл",
       blog: "блог",
     },
     home: {
       aboutLabel: "тухай",
       headline: "Сайн байна уу, намайг Өсөхбаяр гэдэг.",
-      intro: "Одоо ODIN Tech Lab-д frontend-only бүтээгдэхүүн хөгжүүлж байна.",
+      intro: "Одоо ODIN Tech Lab-д AI-аар бүтээгдэхүүн хөгжүүлж байна.",
       about:
         "Үүнээс өмнө Yamaha-д электрон хөгжмийн хэрэгслийн аппууд дээр ажиллаж байсан.",
       contactLabel: "холбоо барих",
-      contactAction: "x дээр мэнд мэдээрэй",
+      contactAction: "X дээр мессеж бичээрэй",
       galaxyTitle: "Миний аппликейшнуудыг туршаад үзээрэй!",
       galaxyHint: "Апп дүрс бүр миний нэг аппыг нээнэ.",
     },
@@ -152,17 +150,16 @@ export const translations = {
     nav: {
       experience: "経歴",
       projects: "作品",
-      japanese: "日本語",
       blog: "ブログ",
     },
     home: {
       aboutLabel: "自己紹介",
       headline: "こんにちは、ウスフバヤです。",
-      intro: "現在はODIN Tech Labでフロントエンドのみのプロダクトを開発しています。",
+      intro: "現在はODIN Tech Labで、AIを使ってプロダクトを開発しています。",
       about:
         "以前はYamahaで電子楽器向けアプリに携わっていました。",
       contactLabel: "連絡先",
-      contactAction: "xで声をかけてください",
+      contactAction: "Xでメッセージをください",
       galaxyTitle: "アプリを試してみて！",
       galaxyHint: "アプリアイコンを押すとアプリが開きます。",
     },

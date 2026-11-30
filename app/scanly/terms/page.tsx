@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { githubIssues } from "app/config";
 
 export const metadata: Metadata = {
   title: "Scanly Terms",
@@ -193,13 +194,11 @@ export default function ScanlyTermsPage() {
 
       <h3>Contact</h3>
       <p>
-        Questions:{" "}
-        <a href="https://x.com/unoryas" target="_blank" rel="noopener noreferrer">
-          @unoryas
+        Need help with Scanly.mn? Open a{" "}
+        <a href={githubIssues} target="_blank" rel="noopener noreferrer">
+          GitHub issue
         </a>
-        {" · "}
-        Instagram @scanly.mn. Related:{" "}
-        <Link href="/scanly/privacy">Privacy Policy</Link>.
+        . Related: <Link href="/scanly/privacy">Privacy Policy</Link>.
       </p>
 
       <h2 id="mn">Монгол</h2>
@@ -376,12 +375,11 @@ export default function ScanlyTermsPage() {
 
       <h3>Холбоо барих</h3>
       <p>
-        Асуулт:{" "}
-        <a href="https://x.com/unoryas" target="_blank" rel="noopener noreferrer">
-          @unoryas
-        </a>
-        {" · "}
-        Instagram @scanly.mn. Холбоотой:{" "}
+        Scanly.mn-ийн талаар тусламж хэрэгтэй юу?{" "}
+        <a href={githubIssues} target="_blank" rel="noopener noreferrer">
+          GitHub issue
+        </a>{" "}
+        нээнэ үү. Холбоотой:{" "}
         <Link href="/scanly/privacy">Нууцлалын бодлого</Link>.
       </p>
     </article>

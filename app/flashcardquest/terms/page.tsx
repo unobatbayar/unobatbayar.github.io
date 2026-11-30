@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { githubIssues } from "app/config";
 
 export const metadata: Metadata = {
   title: "JLPT Flashcard Quest Terms",
@@ -7,7 +8,6 @@ export const metadata: Metadata = {
     "Terms for JLPT Flashcard Quest, including JLPT Pro subscriptions and data attributions.",
 };
 
-const issues = "https://github.com/unobatbayar/unobatbayar.github.io/issues";
 const eula =
   "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/";
 
@@ -176,7 +176,7 @@ export default function FlashcardQuestTermsPage() {
       <h2>Contact</h2>
       <p>
         Questions: open a{" "}
-        <a href={issues} target="_blank" rel="noopener noreferrer">
+        <a href={githubIssues} target="_blank" rel="noopener noreferrer">
           GitHub issue
         </a>
         . Related: <Link href="/flashcardquest/privacy">Privacy Policy</Link>,{" "}

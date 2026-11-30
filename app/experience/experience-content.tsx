@@ -79,7 +79,7 @@ const experienceCopy = {
         position: "Software Engineer",
         years: "",
         bullets: [
-          "Building frontend-only products with Next.js.",
+          "Building products with AI.",
           "Side work on a video management system and AWS.",
         ],
       },
@@ -185,7 +185,7 @@ const experienceCopy = {
         position: "Software Engineer",
         years: "",
         bullets: [
-          "Next.js-ээр frontend-only бүтээгдэхүүн хөгжүүлж байна.",
+          "AI-аар бүтээгдэхүүн хөгжүүлж байна.",
           "Хажуугаар нь video management system болон AWS дээр ажилладаг.",
         ],
       },
@@ -292,7 +292,7 @@ const experienceCopy = {
         position: "ソフトウェアエンジニア",
         years: "",
         bullets: [
-          "Next.jsでフロントエンドのみの開発を担当。",
+          "AIでプロダクトを開発しています。",
           "同じ会社で、映像管理システムとAWSのサイドワークも担当。",
         ],
       },

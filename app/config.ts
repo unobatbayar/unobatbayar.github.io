@@ -4,12 +4,15 @@ export const metaData = {
   name: "Usukhbayar Batbayar",
   ogImage: "/opengraph-image.png",
   description:
-    "Software engineer at ODIN Tech Lab. Frontend-only projects.",
+    "Software engineer at ODIN Tech Lab, building products with AI.",
   keywords:
     "Usukhbayar Batbayar, software engineer, portfolio, full stack developer, web development, mobile development, backend development, Next.js, React, TypeScript, FastAPI, iOS, Android",
   author: "Usukhbayar Batbayar",
   twitterHandle: "@unoryas",
 };
+
+export const githubIssues =
+  "https://github.com/unobatbayar/unobatbayar.github.io/issues";
 
 export const socialLinks = {
   x: "https://x.com/unoryas",

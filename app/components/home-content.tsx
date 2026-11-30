@@ -1,9 +1,8 @@
 "use client";
 
-import { socialLinks } from "../config";
+import { metaData, socialLinks } from "../config";
 import { AppGalaxy } from "./app-galaxy";
 import { SectionLabel } from "./section-label";
-import { Services } from "./services";
 import { useLanguage } from "./language";
 
 export function HomeContent() {
@@ -26,20 +25,18 @@ export function HomeContent() {
 
       <AppGalaxy />
 
-      <Services />
-
-      <section className="space-y-3">
+      <section className="space-y-4">
         <SectionLabel>{t.home.contactLabel}</SectionLabel>
         <a
           href={socialLinks.x}
           target="_blank"
           rel="noopener noreferrer"
-          className="group flex max-w-md items-center gap-4 border border-term-border px-4 py-3 transition hover:border-term-accent"
+          className="group flex w-full items-center gap-4 border border-term-border px-4 py-5 transition hover:border-term-accent sm:gap-5 sm:px-6 sm:py-6"
         >
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center border border-term-border text-term-fg transition group-hover:border-term-accent group-hover:text-term-accent">
+          <span className="flex h-14 w-14 shrink-0 items-center justify-center border border-term-border text-term-fg transition group-hover:border-term-accent group-hover:text-term-accent sm:h-16 sm:w-16">
             <svg
               viewBox="0 0 24 24"
-              className="h-3.5 w-3.5"
+              className="h-6 w-6 sm:h-7 sm:w-7"
               fill="currentColor"
               aria-hidden="true"
             >
@@ -47,15 +44,16 @@ export function HomeContent() {
             </svg>
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block text-sm text-term-fg">
-              {socialLinks.xHandle}
+            <span className="block text-xl text-term-fg sm:text-2xl">
+              {metaData.name}
             </span>
-            <span className="block text-sm text-term-faint">
+            <span className="mt-1 block text-sm text-term-muted sm:text-base">
               {t.home.contactAction}
+              <span className="text-term-fg"> · {socialLinks.xHandle}</span>
             </span>
           </span>
           <span
-            className="text-sm text-term-accent opacity-60 transition group-hover:opacity-100"
+            className="text-xl text-term-accent opacity-60 transition group-hover:opacity-100 sm:text-2xl"
             aria-hidden="true"
           >
             →

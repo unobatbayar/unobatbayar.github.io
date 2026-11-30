@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { githubIssues } from "app/config";
 
 export const metadata: Metadata = {
   title: "Refill: Home Supplies Terms",
@@ -56,9 +57,9 @@ export default function RefillTermsPage() {
 
       <h2>Contact</h2>
       <p>
-        Questions:{" "}
-        <a href="https://x.com/unoryas" target="_blank" rel="noopener noreferrer">
-          @unoryas
+        Need help with Refill: Home Supplies? Open a{" "}
+        <a href={githubIssues} target="_blank" rel="noopener noreferrer">
+          GitHub issue
         </a>
         . Related: <Link href="/refill/privacy">Privacy Policy</Link>,{" "}
         <Link href="/refill/support">Support</Link>.

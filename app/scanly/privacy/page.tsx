@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { githubIssues } from "app/config";
 
 export const metadata: Metadata = {
   title: "Scanly Privacy Policy",
@@ -68,9 +69,9 @@ export default function ScanlyPrivacyPage() {
         </li>
         <li>
           I review submissions by hand. I keep the photos for as long as I need
-          them to add the product. Message{" "}
-          <a href="https://x.com/unoryas" target="_blank" rel="noopener noreferrer">
-            @unoryas
+          them to add the product. Open a{" "}
+          <a href={githubIssues} target="_blank" rel="noopener noreferrer">
+            GitHub issue
           </a>{" "}
           to ask for deletion.
         </li>
@@ -125,7 +126,11 @@ export default function ScanlyPrivacyPage() {
       <p>
         Scanly is a general-audience app. I do not knowingly collect personal
         information from children under 13. If you believe a child has sent
-        information, email me and I will delete it.
+        information, open a{" "}
+        <a href={githubIssues} target="_blank" rel="noopener noreferrer">
+          GitHub issue
+        </a>{" "}
+        and I will delete it.
       </p>
 
       <h3>Changes</h3>
@@ -136,12 +141,11 @@ export default function ScanlyPrivacyPage() {
 
       <h3>Contact</h3>
       <p>
-        Privacy questions and deletion requests:{" "}
-        <a href="https://x.com/unoryas" target="_blank" rel="noopener noreferrer">
-          @unoryas
+        Need help with Scanly.mn? Open a{" "}
+        <a href={githubIssues} target="_blank" rel="noopener noreferrer">
+          GitHub issue
         </a>
-        {" · "}
-        Instagram @scanly.mn. Related: <Link href="/scanly/terms">Terms</Link>.
+        . Related: <Link href="/scanly/terms">Terms</Link>.
       </p>
 
       <h2 id="mn">Монгол</h2>
@@ -196,10 +200,10 @@ export default function ScanlyPrivacyPage() {
         <li>
           Илгээлтийг гараар шалгана. Бүтээгдэхүүнийг каталогт нэмэхэд шаардлагатай
           хугацаанд зургийг хадгална. Устгуулахыг хүсвэл{" "}
-          <a href="https://x.com/unoryas" target="_blank" rel="noopener noreferrer">
-            @unoryas
+          <a href={githubIssues} target="_blank" rel="noopener noreferrer">
+            GitHub issue
           </a>{" "}
-          хаягаар бичнэ үү.
+          нээнэ үү.
         </li>
       </ul>
 
@@ -252,7 +256,11 @@ export default function ScanlyPrivacyPage() {
       <p>
         Scanly нь ерөнхий хэрэглэгчдэд зориулагдсан. Би 13-аас доош насны
         хүүхдээс хувийн мэдээллийг санаатай цуглуулдаггүй. Хүүхэд мэдээлэл
-        илгээсэн гэж үзвэл имэйлээр мэдэгдэнэ үү. Би устгана.
+        илгээсэн гэж үзвэл{" "}
+        <a href={githubIssues} target="_blank" rel="noopener noreferrer">
+          GitHub issue
+        </a>{" "}
+        нээнэ үү. Би устгана.
       </p>
 
       <h3>Өөрчлөлт</h3>
@@ -263,12 +271,11 @@ export default function ScanlyPrivacyPage() {
 
       <h3>Холбоо барих</h3>
       <p>
-        Нууцлалын асуулт, устгах хүсэлт:{" "}
-        <a href="https://x.com/unoryas" target="_blank" rel="noopener noreferrer">
-          @unoryas
-        </a>
-        {" · "}
-        Instagram @scanly.mn. Холбоотой: <Link href="/scanly/terms">Нөхцөл</Link>.
+        Scanly.mn-ийн талаар тусламж хэрэгтэй юу?{" "}
+        <a href={githubIssues} target="_blank" rel="noopener noreferrer">
+          GitHub issue
+        </a>{" "}
+        нээнэ үү. Холбоотой: <Link href="/scanly/terms">Нөхцөл</Link>.
       </p>
     </article>
   );

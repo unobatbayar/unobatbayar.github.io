@@ -97,7 +97,7 @@ export const workExperience: WorkItem[] = [
     isWorkingHere: true,
     bullets: [
       {
-        text: "Building frontend-only products with Next.js.",
+        text: "Building products with AI.",
       },
       {
         text: "Side work on a video management system and AWS.",

@@ -29,21 +29,15 @@ const projectCopy = {
       SEQTRAK:
         "Companion app for the SEQTRAK music production studio. Visual control of the hardware.",
       "Simple.mn": "Fintech app for payments and everyday banking in Mongolia.",
-      "JLPT Flashcard Quest":
-        "Japanese learning flashcard game by unobatbayar for JLPT grammar, kanji, and vocabulary practice.",
-      "Flashback Cam: Retro Digicam":
-        "Retro digicam and film camera for iPhone. Live looks on the device, a date stamp, and no cloud.",
-      "Refill - Home Supplies":
-        "Household consumables tracker. Exact specs, reminders, and a one-time unlock.",
-      "Scanly - Scan food & beauty barcodes":
-        "Barcode scanner for food and beauty products. Health score (0-100), ingredients, additives, and price estimates. Built for Mongolia.",
-      "Progress Clock - A New Way to Experience Time":
-        "iOS app and widget for time tracking.",
-      "Metronome Glow":
-        "iOS metronome with glow visuals, sound, and subtle vibration for practice timing.",
-      "Cyber Bolt - Arcade Game": "3D arcade game for iOS and Android.",
-      "Anomalor - Password generator and vault":
-        "On-device password generator and optional encrypted vault for iPhone and Mac.",
+      "Refill: Home Supplies": "Never forget filters and bulbs.",
+      "JLPT Flashcard Quest": "Kanji and vocabulary quiz, N5 to N1.",
+      "Scanly.mn: Хүнс, гоо сайхан":
+        "Scan a food or beauty barcode and see the score.",
+      "Progress Clock": "Week, month, and year as progress.",
+      "Metronome Glow": "Keep time with glow, sound, and a light pulse.",
+      "Anomalor - Password Manager":
+        "Password generator, vault, and AutoFill.",
+      "Cyber Bolt": "Endless-runner arcade game. Set the highest score.",
     },
   },
   mn: {
@@ -65,21 +59,15 @@ const projectCopy = {
       SEQTRAK:
         "SEQTRAK music production studio-д зориулсан companion app. Hardware-ийг visual байдлаар удирдана.",
       "Simple.mn": "Монгол дахь төлбөр, өдөр тутмын banking-д зориулсан fintech app.",
-      "JLPT Flashcard Quest":
-        "JLPT grammar, kanji, vocabulary давтах unobatbayar-ийн япон хэлний flashcard game.",
-      "Flashback Cam: Retro Digicam":
-        "iPhone-д зориулсан retro digicam, film camera. Look төхөөрөмж дээр, date stamp-тай, cloud байхгүй.",
-      "Refill - Home Supplies":
-        "Гэрийн хэрэглээний нөөц хянагч. Яг spec, сануулга, нэг удаагийн unlock.",
-      "Scanly - Scan food & beauty barcodes":
-        "Хүнс болон beauty бүтээгдэхүүний barcode scanner. Health score, орц, additive, үнийн мэдээлэлтэй. Монголд зориулж хийсэн.",
-      "Progress Clock - A New Way to Experience Time":
-        "Цагийн явцыг хянах iOS app болон widget.",
-      "Metronome Glow":
-        "Дасгал хийхэд зориулсан glow visual, sound, subtle vibration-тэй iOS metronome.",
-      "Cyber Bolt - Arcade Game": "iOS болон Android-д зориулсан 3D arcade game.",
-      "Anomalor - Password generator and vault":
-        "iPhone болон Mac дээр ажиллах on-device password generator, optional encrypted vault.",
+      "Refill: Home Supplies": "Шүүлтүүр, чийдэнгээ мартахгүй.",
+      "JLPT Flashcard Quest": "JLPT N5-аас N1 хүртэлх канжи, үгийн асуулт.",
+      "Scanly.mn: Хүнс, гоо сайхан":
+        "Хүнс, гоо сайхны бар код уншуулаад оноог нь харна.",
+      "Progress Clock": "7 хоног, сар, жилийн явцыг харуулна.",
+      "Metronome Glow": "Гэрэл, дуу, хөнгөн чичиргээгээр хэмнэл барина.",
+      "Anomalor - Password Manager":
+        "Нууц үг үүсгэгч, шифрлэгдсэн vault, AutoFill.",
+      "Cyber Bolt": "Төгсгөлгүй arcade тоглоом. Хамгийн өндөр оноог тавь.",
     },
   },
   ja: {
@@ -101,21 +89,15 @@ const projectCopy = {
       SEQTRAK:
         "SEQTRAK music production studioのcompanion app。ハードウェアをvisualに操作。",
       "Simple.mn": "モンゴル向けの決済・日常 banking fintech app。",
-      "JLPT Flashcard Quest":
-        "unobatbayarによるJLPTの文法・漢字・語彙を練習する日本語学習フラッシュカードゲーム。",
-      "Flashback Cam: Retro Digicam":
-        "iPhone向けのレトロなデジカメ／フィルムカメラ。ルックは端末内、日付スタンプ付き、クラウドなし。",
-      "Refill - Home Supplies":
-        "家庭の消耗品トラッカー。正確な仕様、リマインダー、買い切り。",
-      "Scanly - Scan food & beauty barcodes":
-        "食品・beauty商品のbarcode scanner。Health score、成分、添加物、価格推定に対応。モンゴル向けに開発。",
-      "Progress Clock - A New Way to Experience Time":
-        "時間管理のためのiOS appとwidget。",
-      "Metronome Glow":
-        "練習タイミング用のglow visual、sound、subtle vibration付きiOS metronome。",
-      "Cyber Bolt - Arcade Game": "iOSとAndroid向けの3D arcade game。",
-      "Anomalor - Password generator and vault":
-        "iPhoneとMac向けのon-device password generatorとoptional encrypted vault。",
+      "Refill: Home Supplies": "フィルターと電球を忘れない。",
+      "JLPT Flashcard Quest": "JLPT N5からN1の漢字・語彙クイズ。",
+      "Scanly.mn: Хүнс, гоо сайхан":
+        "食品・美容品のバーコードを読み取り、スコアを表示。",
+      "Progress Clock": "週、月、年の進み具合を表示。",
+      "Metronome Glow": "光、音、軽い振動でテンポを刻む。",
+      "Anomalor - Password Manager":
+        "パスワード生成、暗号化ボルト、AutoFill。",
+      "Cyber Bolt": "エンドレスランのアーケードゲーム。最高スコアを狙う。",
     },
   },
 } as const satisfies Record<Language, Record<string, unknown>>;

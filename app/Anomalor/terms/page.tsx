@@ -1,5 +1,6 @@
 ﻿import type { Metadata } from "next";
 import Link from "next/link";
+import { githubIssues } from "app/config";
 import { pageSocialMetadata } from "../../lib/social-metadata";
 
 export const metadata: Metadata = pageSocialMetadata({
@@ -89,16 +90,11 @@ export default function TermsPage() {
 
       <h2>Contact</h2>
       <p>
-        Questions:{" "}
-        <a
-          href="https://x.com/unoryas"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          @unoryas
+        Need help with Anomalor? Open a{" "}
+        <a href={githubIssues} target="_blank" rel="noopener noreferrer">
+          GitHub issue
         </a>
-        . Related:{" "}
-        <Link href="/Anomalor/privacy">Privacy Policy</Link>.
+        . Related: <Link href="/Anomalor/privacy">Privacy Policy</Link>.
       </p>
     </article>
   );

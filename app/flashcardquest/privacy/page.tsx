@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { githubIssues } from "app/config";
 
 export const metadata: Metadata = {
   title: "JLPT Flashcard Quest Privacy Policy",
   description:
     "JLPT Flashcard Quest does not collect data. Progress stays on the device. No analytics, no ads, and no tracking.",
 };
-
-const issues = "https://github.com/unobatbayar/unobatbayar.github.io/issues";
 
 export default function FlashcardQuestPrivacyPage() {
   return (
@@ -60,7 +59,7 @@ export default function FlashcardQuestPrivacyPage() {
       <h2>Contact</h2>
       <p>
         Questions about this policy: open a{" "}
-        <a href={issues} target="_blank" rel="noopener noreferrer">
+        <a href={githubIssues} target="_blank" rel="noopener noreferrer">
           GitHub issue
         </a>
         . Related: <Link href="/flashcardquest/terms">Terms</Link>,{" "}

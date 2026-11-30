@@ -1,4 +1,5 @@
 ﻿import React from 'react';
+import { githubIssues } from "app/config";
 
 const TermsAndConditions = () => {
     return (
@@ -59,7 +60,7 @@ const TermsAndConditions = () => {
 
             <p><strong>Contact Us</strong></p>
             <p>
-                If you have any questions or suggestions about my Terms and Conditions, do not hesitate to <a href="https://x.com/unoryas" target="_blank" rel="noopener noreferrer">contact me</a>.
+                Need help with Konple? Open a <a href={githubIssues} target="_blank" rel="noopener noreferrer">GitHub issue</a>.
             </p>
 
             <p>

@@ -1,4 +1,5 @@
 import React from 'react';
+import { githubIssues } from "app/config";
 import { pageSocialMetadata } from "../../lib/social-metadata";
 
 export const metadata = pageSocialMetadata({
@@ -82,7 +83,7 @@ const PrivacyPolicyPage = () => {
 
             <h3 className="font-semibold text-xl mt-6 mb-4">Contact Us</h3>
             <p className="mb-4">
-                If you have any questions or suggestions about my Privacy Policy, do not hesitate to <a href="https://x.com/unoryas" target="_blank" rel="noopener noreferrer" className="text-blue-600">contact me</a>.
+                Need help with Metronome Glow? Open a <a href={githubIssues} target="_blank" rel="noopener noreferrer" className="text-blue-600">GitHub issue</a>.
             </p>
 
             <p className="mt-8 text-sm text-center">

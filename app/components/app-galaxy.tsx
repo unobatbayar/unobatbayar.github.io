@@ -23,12 +23,12 @@ type Body = {
 };
 
 const appIcons: Record<string, string> = {
-  "/flashbackcam": "/flashbackcam/icon.png",
-  "/refill": "/refill/icon.png",
-  "/ProgressClock": "/ProgressClock/icon.png",
-  "/Metronome": "/Metronome/icon.jpg",
-  "/Cyberbolt": "/Cyberbolt/icon.jpg",
-  "/Anomalor": "/Anomalor/icon.png",
+  "/refill": "/projects/icons/refill.png",
+  "/flashcardquest": "/projects/icons/jlpt-flashcard-quest.png",
+  "/ProgressClock": "/projects/icons/progress-clock.png",
+  "/Metronome": "/projects/icons/metronome-glow.png",
+  "/Anomalor": "/projects/icons/anomalor.png",
+  "/Cyberbolt": "/projects/icons/cyber-bolt.png",
 };
 
 const apps = personalProjects.map((project) => ({

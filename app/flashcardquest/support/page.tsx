@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { githubIssues } from "app/config";
 
 export const metadata: Metadata = {
   title: "JLPT Flashcard Quest Support",
   description:
     "Support and FAQ for JLPT Flashcard Quest. Restore purchases, cancel a subscription, reset progress, and data sources.",
 };
-
-const issues = "https://github.com/unobatbayar/unobatbayar.github.io/issues";
 
 export default function FlashcardQuestSupportPage() {
   return (
@@ -16,7 +15,7 @@ export default function FlashcardQuestSupportPage() {
       <p>Last updated: 23 October 2026</p>
       <p>
         Need help with JLPT Flashcard Quest? Open a{" "}
-        <a href={issues} target="_blank" rel="noopener noreferrer">
+        <a href={githubIssues} target="_blank" rel="noopener noreferrer">
           GitHub issue
         </a>
         .
