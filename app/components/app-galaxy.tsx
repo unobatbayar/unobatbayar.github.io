@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { personalProjects } from "../projects/project-data";
+import { countryRings, landRings } from "./earth-borders";
 import { useLanguage } from "./language";
 import { socials } from "./social-marks";
 import "./app-galaxy.css";
@@ -97,6 +98,72 @@ function rotate(p: Vec, yaw: number, pitch: number): Vec {
 
 function clamp(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value));
+}
+
+const horizon = 0.07;
+
+function strokeBorders(
+  ctx: CanvasRenderingContext2D,
+  rings: number[][],
+  yaw: number,
+  pitch: number,
+  cx: number,
+  cy: number,
+  radius: number,
+  color: string,
+  alpha: number,
+  width: number,
+) {
+  const cosY = Math.cos(yaw);
+  const sinY = Math.sin(yaw);
+  const cosP = Math.cos(pitch);
+  const sinP = Math.sin(pitch);
+
+  ctx.beginPath();
+  ctx.lineWidth = width;
+  ctx.lineJoin = "round";
+  ctx.lineCap = "round";
+  ctx.strokeStyle = color;
+  ctx.globalAlpha = alpha;
+
+  for (const ring of rings) {
+    let previous: { x: number; y: number; z: number } | null = null;
+    let drawing = false;
+    for (let index = 0; index < ring.length; index += 3) {
+      const x1 = ring[index]! * cosY + ring[index + 2]! * sinY;
+      const z1 = -ring[index]! * sinY + ring[index + 2]! * cosY;
+      const point = {
+        x: cx + x1 * radius,
+        y: cy + (ring[index + 1]! * cosP - z1 * sinP) * radius,
+        z: ring[index + 1]! * sinP + z1 * cosP,
+      };
+      const front = point.z > horizon;
+      const wasFront = previous ? previous.z > horizon : false;
+      if (previous && front !== wasFront) {
+        const t = (horizon - previous.z) / (point.z - previous.z || 1);
+        const edgeX = previous.x + (point.x - previous.x) * t;
+        const edgeY = previous.y + (point.y - previous.y) * t;
+        if (front) {
+          ctx.moveTo(edgeX, edgeY);
+          ctx.lineTo(point.x, point.y);
+          drawing = true;
+        } else if (drawing) {
+          ctx.lineTo(edgeX, edgeY);
+          drawing = false;
+        }
+      } else if (front) {
+        if (drawing) ctx.lineTo(point.x, point.y);
+        else ctx.moveTo(point.x, point.y);
+        drawing = true;
+      } else {
+        drawing = false;
+      }
+      previous = point;
+    }
+  }
+
+  ctx.stroke();
+  ctx.globalAlpha = 1;
 }
 
 export function AppGalaxy() {
@@ -194,6 +261,12 @@ export function AppGalaxy() {
         }
       }
       placed.sort((a, b) => a.z - b.z);
+      const coast = Math.max(0.6, planet * 0.0028);
+      const border = Math.max(0.4, planet * 0.0016);
+      ctx.filter = `blur(${Math.max(0.55, planet * 0.0022)}px)`;
+      strokeBorders(ctx, landRings, yaw, pitch, cx, cy, planet, accent, 0.32, coast);
+      strokeBorders(ctx, countryRings, yaw, pitch, cx, cy, planet, accent, 0.18, border);
+      ctx.filter = "none";
       ctx.fillStyle = accent;
       for (const dot of placed) {
         const depth = (dot.z + 1) / 2;
@@ -222,8 +295,20 @@ export function AppGalaxy() {
 
     const tick = () => {
       if (!motion.dragging) {
-        motion.yawVel = motion.yawVel * 0.92 + (reduce ? 0 : 0.00013);
-        motion.pitchVel *= 0.88;
+        const coasting =
+          Math.abs(motion.yawVel) > 0.0025 || Math.abs(motion.pitchVel) > 0.002;
+        if (reduce) {
+          motion.yawVel *= 0.8;
+          motion.pitchVel *= 0.8;
+        } else if (coasting) {
+          const friction = 0.00011;
+          motion.yawVel -= Math.sign(motion.yawVel) * Math.min(friction, Math.abs(motion.yawVel));
+          motion.pitchVel -=
+            Math.sign(motion.pitchVel) * Math.min(friction, Math.abs(motion.pitchVel));
+        } else {
+          motion.yawVel += (idleYaw - motion.yawVel) * 0.035;
+          motion.pitchVel *= 0.92;
+        }
         motion.yaw += motion.yawVel;
         motion.pitch = clamp(motion.pitch + motion.pitchVel, -0.55, 0.5);
       }
@@ -263,6 +348,22 @@ export function AppGalaxy() {
     };
 
     let tracking = false;
+    const flicks: { yaw: number; pitch: number; t: number }[] = [];
+    const idleYaw = reduce ? 0 : 0.00055;
+
+    const rememberFlick = (yaw: number, pitch: number) => {
+      const now = performance.now();
+      flicks.push({ yaw, pitch, t: now });
+      const horizon = now - 110;
+      while (flicks.length > 0 && flicks[0]!.t < horizon) flicks.shift();
+      const first = flicks[0];
+      if (!first) return;
+      const frames = Math.max(1, (now - first.t) / 16.67);
+      const sumYaw = flicks.reduce((sum, sample) => sum + sample.yaw, 0);
+      const sumPitch = flicks.reduce((sum, sample) => sum + sample.pitch, 0);
+      motion.yawVel = clamp(sumYaw / frames, -0.08, 0.08);
+      motion.pitchVel = clamp(sumPitch / frames, -0.05, 0.05);
+    };
 
     const onDrag = (event: PointerEvent) => {
       if (!motion.dragging || event.pointerId !== motion.pointerId) return;
@@ -274,12 +375,11 @@ export function AppGalaxy() {
         drag.current.moved = true;
       }
       const touch = event.pointerType !== "mouse";
-      motion.yaw += dx * 0.0075;
-      motion.yawVel = dx * 0.0075;
-      if (!touch) {
-        motion.pitch = clamp(motion.pitch - dy * 0.0055, -0.55, 0.5);
-        motion.pitchVel = -dy * 0.0055;
-      }
+      const yawStep = dx * 0.0075;
+      const pitchStep = touch ? 0 : -dy * 0.0055;
+      motion.yaw += yawStep;
+      if (!touch) motion.pitch = clamp(motion.pitch + pitchStep, -0.55, 0.5);
+      rememberFlick(yawStep, pitchStep);
       motion.lastX = event.clientX;
       motion.lastY = event.clientY;
       const rect = stage.getBoundingClientRect();
@@ -314,6 +414,7 @@ export function AppGalaxy() {
       motion.lastY = event.clientY;
       motion.yawVel = 0;
       motion.pitchVel = 0;
+      flicks.length = 0;
       drag.current.moved = false;
       motion.pointer = localPoint(event);
       if (!tracking) {
