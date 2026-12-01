@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { ScreenDeck } from "../components/screen-deck";
 import { SectionLabel } from "../components/section-label";
 import {
   education,
@@ -27,11 +28,14 @@ const experienceCopy = {
       education: "education",
       volunteer: "volunteer",
       profiles: "profiles",
+      intern: "intern",
     },
     basics: {
       location: "Ulaanbaatar, Mongolia",
       totalExp: "7 years",
-      summary: "Software engineer working on mobile, frontend, and backend.",
+      summary: "I currently work at ODIN Tech Lab, building products with AI.",
+      earlier:
+        "Before this, I worked on electronic music instrument apps at Yamaha.",
       objective:
         "Build solid software and help teammates learn in a collaborative team.",
     },
@@ -133,11 +137,14 @@ const experienceCopy = {
       education: "боловсрол",
       volunteer: "сайн дурын ажил",
       profiles: "профайл",
+      intern: "дадлага",
     },
     basics: {
       location: "Улаанбаатар, Монгол",
       totalExp: "7 жил",
-      summary: "Мобайл, фронтенд, backend чиглэлээр ажилладаг software engineer.",
+      summary: "Одоо ODIN Tech Lab-д AI-аар бүтээгдэхүүн хөгжүүлж байна.",
+      earlier:
+        "Үүнээс өмнө Yamaha-д электрон хөгжмийн хэрэгслийн аппууд дээр ажиллаж байсан.",
       objective:
         "Чанартай software бүтээж, хамт олонтойгоо мэдлэгээ хуваалцан ажиллах.",
     },
@@ -239,12 +246,14 @@ const experienceCopy = {
       education: "学歴",
       volunteer: "ボランティア",
       profiles: "プロフィール",
+      intern: "インターン",
     },
     basics: {
       location: "ウランバートル、モンゴル",
       totalExp: "7年",
       summary:
-        "モバイル、フロントエンド、バックエンドに取り組むソフトウェアエンジニア。",
+        "現在はODIN Tech Labで、AIを使ってプロダクトを開発しています。",
+      earlier: "以前はYamahaで電子楽器向けアプリに携わっていました。",
       objective:
         "堅実なソフトウェアを作り、チームで学び合いながら働くこと。",
     },
@@ -444,27 +453,33 @@ export function ExperienceContent() {
   const { language } = useLanguage();
   const copy = experienceCopy[language];
 
-  return (
-    <section className="space-y-8">
-      <header className="space-y-2">
-        <p className="cyber-text text-sm">// {copy.label}</p>
-        <h1 className="text-2xl text-term-fg sm:text-3xl">{copy.title}</h1>
-        <p className="max-w-2xl text-sm leading-7 text-term-muted sm:text-base">
-          {copy.basics.summary}
-        </p>
-        <p className="text-sm text-term-faint">
-          {copy.basics.location} · {copy.basics.totalExp} {copy.total}
-        </p>
-      </header>
+  const jobViews = workExperience.map((job, jobIndex) => {
+    const jobCopy = copy.work[job.id as keyof typeof copy.work];
+    const label =
+      job.id === "3"
+        ? copy.sections.intern
+        : job.name.replace(/ Corporation| Group| Tech Lab/g, "");
 
-      <section className="space-y-3">
-        <SectionLabel>{copy.sections.work}</SectionLabel>
-        <div className="divide-y divide-term-border border-t border-term-border">
-          {workExperience.map((job) => {
-            const jobCopy = copy.work[job.id as keyof typeof copy.work];
-
-            return (
-              <article key={job.id} className="py-5">
+    return {
+      id: `job-${job.id}`,
+      label,
+      node: (
+        <div className="flex h-full min-h-0 flex-col overflow-hidden">
+          <div className="my-auto">
+          {jobIndex === 0 ? (
+            <div className="mb-6 max-w-2xl space-y-2">
+              <p className="text-sm leading-7 text-term-muted sm:text-base">
+                {copy.basics.summary}
+              </p>
+              <p className="text-sm leading-7 text-term-muted sm:text-base">
+                {copy.basics.earlier}
+              </p>
+              <p className="text-sm text-term-faint">
+                {copy.basics.location} · {copy.basics.totalExp} {copy.total}
+              </p>
+            </div>
+          ) : null}
+          <article>
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
                   <div className="min-w-0">
                     <h3 className="text-base text-term-fg">
@@ -508,13 +523,21 @@ export function ExperienceContent() {
                   ))}
                 </ul>
               </article>
-            );
-          })}
+          </div>
         </div>
-      </section>
+      ),
+    };
+  });
 
-      <section className="space-y-3">
-        <SectionLabel>{copy.sections.skills}</SectionLabel>
+  const views = [
+    ...jobViews,
+    {
+      id: "skills",
+      label: copy.sections.skills,
+      node: (
+        <section className="flex h-full min-h-0 flex-col overflow-hidden">
+          <div className="my-auto">
+          <SectionLabel>{copy.sections.skills}</SectionLabel>
         <div className="divide-y divide-term-border border-t border-term-border">
           {skillGroups.map((group, index) => {
             const skillCopy = copy.skillGroups[index];
@@ -534,10 +557,18 @@ export function ExperienceContent() {
             );
           })}
         </div>
-      </section>
-
-      <section className="space-y-3">
-        <SectionLabel>{copy.sections.education}</SectionLabel>
+          </div>
+        </section>
+      ),
+    },
+    {
+      id: "education",
+      label: copy.sections.education,
+      node: (
+        <div className="flex h-full min-h-0 flex-col overflow-hidden">
+          <div className="my-auto flex flex-col gap-8">
+          <section>
+            <SectionLabel>{copy.sections.education}</SectionLabel>
         <div className="divide-y divide-term-border border-t border-term-border">
           {education.map((item) => (
             <article key={item.id} className="py-4">
@@ -574,10 +605,9 @@ export function ExperienceContent() {
             </article>
           ))}
         </div>
-      </section>
-
-      <section className="space-y-3">
-        <SectionLabel>{copy.sections.volunteer}</SectionLabel>
+          </section>
+          <section>
+            <SectionLabel>{copy.sections.volunteer}</SectionLabel>
         <div className="divide-y divide-term-border border-t border-term-border">
           {volunteer.map((item) => (
             <article key={item.id} className="py-4">
@@ -619,10 +649,8 @@ export function ExperienceContent() {
             </article>
           ))}
         </div>
-      </section>
-
-      <section className="space-y-3">
-        {experienceBasics.profiles.length > 0 ? (
+          </section>
+          {experienceBasics.profiles.length > 0 ? (
           <>
             <SectionLabel>{copy.sections.profiles}</SectionLabel>
             <div className="flex flex-wrap gap-x-4 gap-y-2 border-t border-term-border pt-4 text-sm text-term-muted">
@@ -647,10 +675,16 @@ export function ExperienceContent() {
             </div>
           </>
         ) : null}
-        <p className="max-w-2xl text-sm leading-6 text-term-faint">
-          {copy.basics.objective}
-        </p>
-      </section>
-    </section>
+          <p className="max-w-2xl text-sm leading-6 text-term-faint">
+            {copy.basics.objective}
+          </p>
+          </div>
+        </div>
+      ),
+    },
+  ];
+
+  return (
+    <ScreenDeck kicker={copy.label} title={copy.title} views={views} />
   );
 }

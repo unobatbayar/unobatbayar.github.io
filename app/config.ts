@@ -19,7 +19,7 @@ export const socialLinks = {
   xHandle: "@unoryas",
   appstore: "https://apps.apple.com/developer/usukhbayar-batbayar/id1532655863",
   github: "https://github.com/unobatbayar",
-  stackoverflow: "https://stackoverflow.com/users/12330629",
+  stackoverflow: "https://stackoverflow.com/users/unobatbayar",
   linkedin: "https://www.linkedin.com/in/rytx88jz24dm",
 };
 

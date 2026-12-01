@@ -105,7 +105,7 @@ export function BlogPostsContent({ posts }: { posts: BlogPost[] }) {
   const copy = blogCopy[language];
 
   return (
-    <section className="space-y-8">
+    <section className="flex h-full min-h-0 flex-col justify-center">
       <header className="space-y-2">
         <p className="cyber-text text-sm">// {copy.label}</p>
         <h1 className="text-2xl text-term-fg sm:text-3xl">{copy.title}</h1>
@@ -114,9 +114,9 @@ export function BlogPostsContent({ posts }: { posts: BlogPost[] }) {
         </p>
       </header>
 
-      <section className="space-y-3">
+      <section className="mt-8">
         <SectionLabel>{copy.posts}</SectionLabel>
-        <div className="divide-y divide-term-border border-t border-term-border">
+        <div className="grid gap-x-10 md:grid-cols-3">
           {posts.map((post) => {
             const translatedPost =
               copy.postCopy[post.slug as keyof typeof copy.postCopy];

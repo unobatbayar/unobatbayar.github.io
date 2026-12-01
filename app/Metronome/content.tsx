@@ -207,7 +207,7 @@ export function MetronomeContent() {
         screens={[...page.screens]}
         width={621}
         height={1104}
-        imageClassName="w-full rounded-[1.75rem] border border-term-border bg-black"
+        imageClassName="rounded-[1.75rem] border border-term-border bg-black"
       />
 
       <AppFeatures features={[...page.features]} />

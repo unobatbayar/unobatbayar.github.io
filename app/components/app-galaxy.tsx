@@ -1,26 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import {
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-  type MouseEvent as ReactMouseEvent,
-  type PointerEvent as ReactPointerEvent,
-} from "react";
-import { createPortal } from "react-dom";
+import { useEffect, useRef } from "react";
 import { personalProjects } from "../projects/project-data";
 import { useLanguage } from "./language";
+import { socials } from "./social-marks";
 import "./app-galaxy.css";
 
-type Body = {
-  app: number;
-  angle: number;
-  radius: number;
-  size: number;
-};
+type Vec = { x: number; y: number; z: number };
 
 const appIcons: Record<string, string> = {
   "/refill": "/projects/icons/refill.png",
@@ -31,369 +18,413 @@ const appIcons: Record<string, string> = {
   "/Cyberbolt": "/projects/icons/cyber-bolt.png",
 };
 
-const apps = personalProjects.map((project) => ({
-  ...project,
+type Planet = {
+  key: string;
+  name: string;
+  href: string;
+  external: boolean;
+  image?: string;
+  mark?: string;
+};
+
+const appPlanets: Planet[] = personalProjects.map((project) => ({
+  key: project.url,
   name: (project.title.split(" - ")[0] ?? project.title).split(":")[0].trim(),
-  icon: appIcons[project.url] ?? project.thumbnail,
+  href: project.url,
+  external: !project.url.startsWith("/"),
+  image: appIcons[project.url] ?? project.thumbnail,
 }));
 
-type AppItem = (typeof apps)[number];
-
-const orbitPresets = [
-  { angle: 8, radius: 1.0, size: 76 },
-  { angle: 59, radius: 0.98, size: 72 },
-  { angle: 111, radius: 0.97, size: 74 },
-  { angle: 162, radius: 0.96, size: 68 },
-  { angle: 214, radius: 1.0, size: 74 },
-  { angle: 265, radius: 0.97, size: 70 },
-  { angle: 317, radius: 0.99, size: 72 },
-] satisfies Array<Omit<Body, "app">>;
-
-const bodies: Body[] = apps.map((_, app) => ({
-  app,
-  ...orbitPresets[app % orbitPresets.length],
+const socialPlanets: Planet[] = socials.map((item) => ({
+  key: item.label,
+  name: item.label,
+  href: item.href,
+  external: true,
+  mark: item.path,
 }));
 
-const DRAG_THRESHOLD = 7;
-const MAX_SPEED = 68;
-
-function hypot(x: number, y: number) {
-  return Math.sqrt(x * x + y * y);
+const planets: Planet[] = [];
+{
+  let appIndex = 0;
+  let socialIndex = 0;
+  const total = appPlanets.length + socialPlanets.length;
+  for (let i = 0; i < total; i++) {
+    const appsLeft = appPlanets.length - appIndex;
+    const socialsLeft = socialPlanets.length - socialIndex;
+    const takeApp =
+      socialsLeft === 0 ||
+      (appsLeft > 0 && appIndex / appPlanets.length <= socialIndex / socialPlanets.length);
+    if (takeApp) planets.push(appPlanets[appIndex++]!);
+    else planets.push(socialPlanets[socialIndex++]!);
+  }
 }
 
-function reducedMotion() {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
+const GOLDEN = Math.PI * (3 - Math.sqrt(5));
 
-function GalaxyApp({
-  app,
-  body,
-  index,
-}: {
-  app: AppItem;
-  body: Body;
-  index: number;
-}) {
-  const slotRef = useRef<HTMLDivElement>(null);
-  const floatRef = useRef<HTMLDivElement>(null);
-  const grab = useRef({
-    active: false,
-    moved: false,
-    suppressClick: false,
-    pointerId: -1,
-    startX: 0,
-    startY: 0,
-    offX: 0,
-    offY: 0,
-    lastX: 0,
-    lastY: 0,
-    lastT: 0,
-    vx: 0,
-    vy: 0,
-    x: 0,
-    y: 0,
-    w: 0,
-    h: 0,
-    rot: 0,
-    token: 0,
+function sphere(count: number, turn = 0): Vec[] {
+  return Array.from({ length: count }, (_, i) => {
+    const y = 1 - ((i + 0.5) / count) * 2;
+    const ring = Math.sqrt(Math.max(0, 1 - y * y));
+    const theta = i * GOLDEN + turn;
+    return {
+      x: Math.cos(theta) * ring,
+      y,
+      z: Math.sin(theta) * ring,
+    };
   });
-  const [airborne, setAirborne] = useState(false);
-  const external = !app.url.startsWith("/");
+}
 
-  const paint = useCallback(() => {
-    const node = floatRef.current;
-    const g = grab.current;
-    if (!node) return;
-    node.style.left = `${g.x}px`;
-    node.style.top = `${g.y}px`;
-    node.style.width = `${g.w}px`;
-    node.style.height = `${g.h}px`;
-    node.style.transform = `rotate(${g.rot}deg)`;
-  }, []);
+const dots = sphere(5200);
+const placed = dots.map(() => ({ x: 0, y: 0, z: 0 }));
+const iconPoints = planets.map((_, index) => {
+  const theta = (index / planets.length) * Math.PI * 2 - Math.PI / 2;
+  return { x: Math.cos(theta), y: 0, z: Math.sin(theta) };
+});
 
-  useLayoutEffect(() => {
-    if (airborne) paint();
-  }, [airborne, paint]);
-
-  const finish = useCallback(() => {
-    grab.current.token += 1;
-    grab.current.active = false;
-    grab.current.moved = false;
-    grab.current.rot = 0;
-    setAirborne(false);
-  }, []);
-
-  const launch = useCallback(() => {
-    const g = grab.current;
-    g.token += 1;
-    const token = g.token;
-    const quiet = reducedMotion();
-    let mode: "fly" | "return" =
-      quiet || hypot(g.vx, g.vy) < 2.8 ? "return" : "fly";
-    const flyUntil =
-      performance.now() + Math.min(720, Math.max(280, hypot(g.vx, g.vy) * 16));
-
-    const tick = (now: number) => {
-      if (token !== grab.current.token) return;
-      const slot = slotRef.current;
-      if (!slot) {
-        finish();
-        return;
-      }
-
-      if (mode === "fly") {
-        g.x += g.vx;
-        g.y += g.vy;
-        g.vx *= 0.975;
-        g.vy = g.vy * 0.975 + 0.48;
-        g.rot += g.vx * 0.12;
-        paint();
-        if (now >= flyUntil) mode = "return";
-        requestAnimationFrame(tick);
-        return;
-      }
-
-      const target = slot.getBoundingClientRect();
-      g.vx += (target.left - g.x) * 0.16;
-      g.vy += (target.top - g.y) * 0.16;
-      g.vx *= 0.78;
-      g.vy *= 0.78;
-      g.x += g.vx;
-      g.y += g.vy;
-      g.rot *= 0.8;
-      paint();
-
-      if (
-        hypot(target.left - g.x, target.top - g.y) < 1.4 &&
-        hypot(g.vx, g.vy) < 0.4
-      ) {
-        finish();
-        return;
-      }
-
-      requestAnimationFrame(tick);
-    };
-
-    requestAnimationFrame(tick);
-  }, [finish, paint]);
-
-  const onWinMove = useCallback(
-    (event: PointerEvent) => {
-      const g = grab.current;
-      if (!g.active || event.pointerId !== g.pointerId) return;
-      const now = performance.now();
-      const dt = Math.max(8, now - g.lastT);
-      g.vx = ((event.clientX - g.lastX) * 16) / dt;
-      g.vy = ((event.clientY - g.lastY) * 16) / dt;
-      const speed = hypot(g.vx, g.vy);
-      if (speed > MAX_SPEED) {
-        const scale = MAX_SPEED / speed;
-        g.vx *= scale;
-        g.vy *= scale;
-      }
-      g.lastX = event.clientX;
-      g.lastY = event.clientY;
-      g.lastT = now;
-      g.x = event.clientX - g.offX;
-      g.y = event.clientY - g.offY;
-      paint();
-    },
-    [paint]
-  );
-
-  const onWinUp = useCallback(
-    (event: PointerEvent) => {
-      const g = grab.current;
-      if (!g.active || event.pointerId !== g.pointerId) return;
-      g.active = false;
-      window.removeEventListener("pointermove", onWinMove);
-      window.removeEventListener("pointerup", onWinUp);
-      window.removeEventListener("pointercancel", onWinUp);
-      if (g.moved) {
-        launch();
-      }
-    },
-    [launch, onWinMove]
-  );
-
-  useEffect(() => {
-    return () => {
-      grab.current.token += 1;
-      window.removeEventListener("pointermove", onWinMove);
-      window.removeEventListener("pointerup", onWinUp);
-      window.removeEventListener("pointercancel", onWinUp);
-    };
-  }, [onWinMove, onWinUp]);
-
-  const onPointerDown = (event: ReactPointerEvent<HTMLAnchorElement>) => {
-    if (event.button !== 0) return;
-    const g = grab.current;
-    g.active = true;
-    g.moved = false;
-    g.suppressClick = false;
-    g.pointerId = event.pointerId;
-    g.startX = event.clientX;
-    g.startY = event.clientY;
-    g.lastX = event.clientX;
-    g.lastY = event.clientY;
-    g.lastT = performance.now();
-    g.vx = 0;
-    g.vy = 0;
-    g.rot = 0;
-    event.currentTarget.setPointerCapture(event.pointerId);
+function rotate(p: Vec, yaw: number, pitch: number): Vec {
+  const cosY = Math.cos(yaw);
+  const sinY = Math.sin(yaw);
+  const x1 = p.x * cosY + p.z * sinY;
+  const z1 = -p.x * sinY + p.z * cosY;
+  const cosP = Math.cos(pitch);
+  const sinP = Math.sin(pitch);
+  return {
+    x: x1,
+    y: p.y * cosP - z1 * sinP,
+    z: p.y * sinP + z1 * cosP,
   };
+}
 
-  const onPointerMove = (event: ReactPointerEvent<HTMLAnchorElement>) => {
-    const g = grab.current;
-    if (!g.active || g.moved || event.pointerId !== g.pointerId) return;
-    if (hypot(event.clientX - g.startX, event.clientY - g.startY) < DRAG_THRESHOLD) {
-      return;
-    }
-
-    const slot = slotRef.current;
-    if (!slot) return;
-    event.preventDefault();
-    const rect = slot.getBoundingClientRect();
-    g.moved = true;
-    g.suppressClick = true;
-    g.offX = event.clientX - rect.left;
-    g.offY = event.clientY - rect.top;
-    g.x = rect.left;
-    g.y = rect.top;
-    g.w = rect.width;
-    g.h = rect.height;
-    g.lastX = event.clientX;
-    g.lastY = event.clientY;
-    g.lastT = performance.now();
-    window.addEventListener("pointermove", onWinMove);
-    window.addEventListener("pointerup", onWinUp);
-    window.addEventListener("pointercancel", onWinUp);
-    setAirborne(true);
-  };
-
-  const onClick = (event: ReactMouseEvent<HTMLAnchorElement>) => {
-    if (!grab.current.suppressClick) return;
-    event.preventDefault();
-    event.stopPropagation();
-    window.setTimeout(() => {
-      grab.current.suppressClick = false;
-    }, 0);
-  };
-
-  return (
-    <>
-      <div
-        ref={slotRef}
-        className="galaxy-slot"
-        style={{
-          ["--s" as string]: `${body.size}px`,
-          ["--r" as string]: String(body.radius),
-          ["--turn" as string]: String(body.angle / 360),
-          zIndex: airborne ? 8 : undefined,
-        }}
-      >
-        <Link
-          href={app.url}
-          className="galaxy-bot"
-          aria-label={app.name}
-          draggable={false}
-          onPointerDown={onPointerDown}
-          onPointerMove={onPointerMove}
-          onPointerUp={(event) => onWinUp(event.nativeEvent)}
-          onPointerCancel={(event) => onWinUp(event.nativeEvent)}
-          onClick={onClick}
-          style={{
-            animationDelay: `${(index % 5) * -0.5}s`,
-            animationDuration: `${4.8 + (index % 3) * 0.4}s`,
-            visibility: airborne ? "hidden" : undefined,
-          }}
-          {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-        >
-          <span className="galaxy-icon">
-            <img
-              src={app.icon}
-              alt=""
-              width={body.size}
-              height={body.size}
-              draggable={false}
-            />
-          </span>
-          <span className="galaxy-name">{app.name}</span>
-        </Link>
-      </div>
-      {airborne
-        ? createPortal(
-            <div
-              ref={floatRef}
-              className="galaxy-float"
-              aria-hidden="true"
-              style={{
-                left: grab.current.x,
-                top: grab.current.y,
-                width: grab.current.w,
-                height: grab.current.h,
-              }}
-            >
-              <span className="galaxy-icon">
-                <img
-                  src={app.icon}
-                  alt=""
-                  width={body.size}
-                  height={body.size}
-                  draggable={false}
-                />
-              </span>
-            </div>,
-            document.body
-          )
-        : null}
-    </>
-  );
+function clamp(value: number, min: number, max: number) {
+  return Math.min(max, Math.max(min, value));
 }
 
 export function AppGalaxy() {
   const { t } = useLanguage();
+  const stageRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const iconRefs = useRef<Array<HTMLAnchorElement | null>>([]);
+  const drag = useRef({ moved: false });
 
-  const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (event.pointerType !== "mouse") return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width - 0.5;
-    const y = (event.clientY - rect.top) / rect.height - 0.5;
-    event.currentTarget.style.setProperty("--px", `${x * 10}px`);
-    event.currentTarget.style.setProperty("--py", `${y * 6}px`);
-  };
+  useEffect(() => {
+    const stage = stageRef.current;
+    const canvas = canvasRef.current;
+    const context = canvas?.getContext("2d", { alpha: true });
+    if (!stage || !canvas || !context) return;
 
-  const onPointerLeave = (event: ReactPointerEvent<HTMLDivElement>) => {
-    event.currentTarget.style.setProperty("--px", "0px");
-    event.currentTarget.style.setProperty("--py", "0px");
-  };
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const ctx = context;
+    let frame = 0;
+    let running = false;
+    let visible = true;
+    let iconSize = 68;
+
+    const motion = {
+      yaw: 0.2,
+      pitch: 0.22,
+      yawVel: 0,
+      pitchVel: 0,
+      dragging: false,
+      pointerId: -1,
+      originX: 0,
+      originY: 0,
+      lastX: 0,
+      lastY: 0,
+      pointer: null as { x: number; y: number; hot: number } | null,
+      fg: "#152033",
+      accent: "#0891b2",
+      width: 0,
+      height: 0,
+    };
+
+    const readColors = () => {
+      const style = getComputedStyle(document.documentElement);
+      motion.fg = style.getPropertyValue("--fg").trim() || motion.fg;
+      motion.accent = style.getPropertyValue("--accent").trim() || motion.accent;
+    };
+
+    const resize = () => {
+      const rect = stage.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      motion.width = rect.width;
+      motion.height = rect.height;
+      canvas.width = Math.max(1, Math.round(rect.width * dpr));
+      canvas.height = Math.max(1, Math.round(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      iconSize = clamp(Math.min(rect.width, rect.height) * 0.115, 52, 98);
+      const offset = iconSize / 2;
+      for (const icon of iconRefs.current) {
+        if (!icon) continue;
+        icon.style.width = `${iconSize}px`;
+        icon.style.height = `${iconSize}px`;
+        icon.style.marginLeft = `${-offset}px`;
+        icon.style.marginTop = `${-offset}px`;
+      }
+    };
+
+    const layout = () => {
+      const pad = iconSize * 1.05;
+      const orbit = Math.max(
+        96,
+        Math.min(motion.width / 2 - pad, motion.height / 2 - pad)
+      );
+      return { orbit, planet: orbit * 0.9 };
+    };
+
+    const draw = () => {
+      const { width, height, yaw, pitch, pointer, accent } = motion;
+      ctx.clearRect(0, 0, width, height);
+      const cx = width / 2;
+      const cy = height / 2;
+      const { planet } = layout();
+      const reach = 72;
+      for (let index = 0; index < dots.length; index++) {
+        const point = rotate(dots[index]!, yaw, pitch);
+        const dot = placed[index]!;
+        dot.x = cx + point.x * planet;
+        dot.y = cy + point.y * planet;
+        dot.z = point.z;
+        if (pointer && pointer.hot > 0.02) {
+          const dx = dot.x - pointer.x;
+          const dy = dot.y - pointer.y;
+          const dist = Math.hypot(dx, dy) || 1;
+          const push = Math.exp(-(dist * dist) / (2 * reach * reach)) * 14 * pointer.hot;
+          dot.x += (dx / dist) * push;
+          dot.y += (dy / dist) * push;
+        }
+      }
+      placed.sort((a, b) => a.z - b.z);
+      ctx.fillStyle = accent;
+      for (const dot of placed) {
+        const depth = (dot.z + 1) / 2;
+        const size = Math.max(1.05, planet * 0.0085) * (0.7 + depth * 0.55);
+        ctx.globalAlpha = 0.42 + depth * 0.5;
+        ctx.fillRect(dot.x - size / 2, dot.y - size / 2, size, size);
+      }
+      ctx.globalAlpha = 1;
+    };
+
+    const placeIcons = () => {
+      const { orbit } = layout();
+      iconRefs.current.forEach((icon, index) => {
+        if (!icon) return;
+        const point = iconPoints[index];
+        if (!point) return;
+        const spun = rotate(point, motion.yaw, motion.pitch);
+        const depth = (spun.z + 1) / 2;
+        const front = spun.z > -0.02;
+        icon.style.transform = `translate3d(${spun.x * orbit}px, ${spun.y * orbit}px, 0) scale(${0.7 + depth * 0.4})`;
+        icon.style.opacity = String(0.42 + depth * 0.58);
+        icon.style.zIndex = front ? String(12 + Math.round(depth * 8)) : "1";
+        icon.style.pointerEvents = front ? "auto" : "none";
+      });
+    };
+
+    const tick = () => {
+      if (!motion.dragging) {
+        motion.yawVel = motion.yawVel * 0.92 + (reduce ? 0 : 0.00013);
+        motion.pitchVel *= 0.88;
+        motion.yaw += motion.yawVel;
+        motion.pitch = clamp(motion.pitch + motion.pitchVel, -0.55, 0.5);
+      }
+      if (motion.pointer) {
+        motion.pointer.hot *= 0.9;
+        if (motion.pointer.hot < 0.02) motion.pointer = null;
+      }
+      draw();
+      placeIcons();
+      stage.classList.add("is-ready");
+
+      const settled =
+        !motion.dragging &&
+        !motion.pointer &&
+        Math.abs(motion.yawVel) < 0.0008 &&
+        Math.abs(motion.pitchVel) < 0.0008;
+      if (!visible || document.hidden || (reduce && settled)) {
+        running = false;
+        return;
+      }
+      frame = requestAnimationFrame(tick);
+    };
+
+    const start = () => {
+      if (running) return;
+      running = true;
+      frame = requestAnimationFrame(tick);
+    };
+
+    const localPoint = (event: PointerEvent) => {
+      const rect = stage.getBoundingClientRect();
+      return {
+        x: event.clientX - rect.left,
+        y: event.clientY - rect.top,
+        hot: 1,
+      };
+    };
+
+    let tracking = false;
+
+    const onDrag = (event: PointerEvent) => {
+      if (!motion.dragging || event.pointerId !== motion.pointerId) return;
+      const dx = event.clientX - motion.lastX;
+      const dy = event.clientY - motion.lastY;
+      if (
+        Math.hypot(event.clientX - motion.originX, event.clientY - motion.originY) > 6
+      ) {
+        drag.current.moved = true;
+      }
+      const touch = event.pointerType !== "mouse";
+      motion.yaw += dx * 0.0075;
+      motion.yawVel = dx * 0.0075;
+      if (!touch) {
+        motion.pitch = clamp(motion.pitch - dy * 0.0055, -0.55, 0.5);
+        motion.pitchVel = -dy * 0.0055;
+      }
+      motion.lastX = event.clientX;
+      motion.lastY = event.clientY;
+      const rect = stage.getBoundingClientRect();
+      if (
+        event.clientX >= rect.left &&
+        event.clientX <= rect.right &&
+        event.clientY >= rect.top &&
+        event.clientY <= rect.bottom
+      ) {
+        motion.pointer = localPoint(event);
+      }
+    };
+
+    const onPointerUp = (event: PointerEvent) => {
+      if (event.pointerId !== motion.pointerId) return;
+      motion.dragging = false;
+      motion.pointerId = -1;
+      tracking = false;
+      window.removeEventListener("pointermove", onDrag);
+      window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("pointercancel", onPointerUp);
+      start();
+    };
+
+    const onPointerDown = (event: PointerEvent) => {
+      if (event.button !== 0) return;
+      motion.dragging = true;
+      motion.pointerId = event.pointerId;
+      motion.originX = event.clientX;
+      motion.originY = event.clientY;
+      motion.lastX = event.clientX;
+      motion.lastY = event.clientY;
+      motion.yawVel = 0;
+      motion.pitchVel = 0;
+      drag.current.moved = false;
+      motion.pointer = localPoint(event);
+      if (!tracking) {
+        tracking = true;
+        window.addEventListener("pointermove", onDrag);
+        window.addEventListener("pointerup", onPointerUp);
+        window.addEventListener("pointercancel", onPointerUp);
+      }
+      start();
+    };
+
+    const onHover = (event: PointerEvent) => {
+      if (motion.dragging) return;
+      motion.pointer = localPoint(event);
+      start();
+    };
+
+    const stopClick = (event: MouseEvent) => {
+      if (!drag.current.moved) return;
+      event.preventDefault();
+      event.stopPropagation();
+      drag.current.moved = false;
+    };
+
+    const onVisibility = () => {
+      if (!document.hidden && visible) start();
+    };
+
+    readColors();
+    resize();
+    start();
+
+    const resizeObserver = new ResizeObserver(resize);
+    resizeObserver.observe(stage);
+    const intersection = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry?.isIntersecting ?? false;
+        if (visible) start();
+      },
+      { threshold: 0.05 }
+    );
+    intersection.observe(stage);
+    const theme = new MutationObserver(readColors);
+    theme.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class", "style"],
+    });
+
+    stage.addEventListener("pointerdown", onPointerDown);
+    stage.addEventListener("pointermove", onHover);
+    stage.addEventListener("click", stopClick, true);
+    document.addEventListener("visibilitychange", onVisibility);
+
+    return () => {
+      running = false;
+      cancelAnimationFrame(frame);
+      resizeObserver.disconnect();
+      intersection.disconnect();
+      theme.disconnect();
+      stage.removeEventListener("pointerdown", onPointerDown);
+      stage.removeEventListener("pointermove", onHover);
+      window.removeEventListener("pointermove", onDrag);
+      window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("pointercancel", onPointerUp);
+      stage.removeEventListener("click", stopClick, true);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, []);
 
   return (
     <section className="galaxy-section">
       <p className="sr-only">{t.home.galaxyHint}</p>
-      <div
-        className="galaxy-stage"
-        onPointerMove={onPointerMove}
-        onPointerLeave={onPointerLeave}
-      >
-        <div className="galaxy-parallax">
-          <div className="galaxy-orbit">
-            {bodies.map((body, index) => {
-              const app = apps[body.app];
-              return (
-                <GalaxyApp
-                  key={`${app.name}-${index}`}
-                  app={app}
-                  body={body}
-                  index={index}
-                />
-              );
-            })}
-          </div>
-        </div>
-        <div className="galaxy-title">
-          <h2>{t.home.galaxyTitle}</h2>
-        </div>
+      <div ref={stageRef} className="galaxy-stage">
+        <canvas ref={canvasRef} className="galaxy-dots" aria-hidden="true" />
+        {planets.map((planet, index) => {
+          const body = (
+            <>
+              <span className={planet.mark ? "galaxy-icon galaxy-mark" : "galaxy-icon"}>
+                {planet.mark ? (
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d={planet.mark} />
+                  </svg>
+                ) : (
+                  <img src={planet.image} alt="" draggable={false} />
+                )}
+              </span>
+              <span className="galaxy-name">{planet.name}</span>
+            </>
+          );
+          const shared = {
+            ref: (node: HTMLAnchorElement | null) => {
+              iconRefs.current[index] = node;
+            },
+            href: planet.href,
+            className: "galaxy-app",
+            "aria-label": planet.name,
+            draggable: false,
+          };
+          if (planet.external) {
+            return (
+              <a key={planet.key} {...shared} target="_blank" rel="noopener noreferrer">
+                {body}
+              </a>
+            );
+          }
+          return (
+            <Link key={planet.key} {...shared}>
+              {body}
+            </Link>
+          );
+        })}
       </div>
     </section>
   );

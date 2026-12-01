@@ -208,7 +208,7 @@ export function AnomalorContent() {
         screens={[...page.screens]}
         width={621}
         height={1344}
-        imageClassName="w-full rounded-[1.75rem] border border-term-border bg-[#11181c]"
+        imageClassName="rounded-[1.75rem] border border-term-border bg-[#11181c]"
       />
 
       <AppFeatures features={[...page.features]} />

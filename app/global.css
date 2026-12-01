@@ -68,6 +68,43 @@ a {
   color: inherit;
 }
 
+.home-name-wrap {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.home-name {
+  margin: 0;
+  color: color-mix(in srgb, var(--fg) 88%, black);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(2.6rem, 13.6cqi, 7.2rem);
+  font-weight: 650;
+  letter-spacing: -0.095em;
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+
+.dark .home-name {
+  color: color-mix(in srgb, var(--fg) 42%, white);
+}
+
+.home-name span {
+  display: block;
+  white-space: nowrap;
+}
+
+.home-name span + span {
+  margin-top: 0.14em;
+}
+
+.home-name span:last-child {
+  color: color-mix(in srgb, var(--accent) 68%, var(--fg));
+}
+
+.dark .home-name span:last-child {
+  color: color-mix(in srgb, var(--accent) 62%, white);
+}
+
 .prose {
   color: var(--fg);
   font-size: 0.95rem;

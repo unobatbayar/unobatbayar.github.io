@@ -43,8 +43,7 @@ export const experienceBasics = {
   label: "Software Engineer",
   location: "Ulaanbaatar, Mongolia",
   totalExp: "7 years",
-  summary:
-    "Software engineer working on mobile, frontend, and backend.",
+  summary: "I currently work at ODIN Tech Lab, building products with AI.",
   objective:
     "Build solid software and help teammates learn in a collaborative team.",
   profiles: [] as {

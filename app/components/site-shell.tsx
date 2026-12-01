@@ -3,12 +3,26 @@
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { usePathname } from "next/navigation";
+import { useEffect } from "react";
 import Footer from "./footer";
 import { Navbar } from "./nav";
+import { PagedStage } from "./paged-stage";
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isFullScreenRoute = pathname?.startsWith("/learn-japanese");
+
+  useEffect(() => {
+    if (isFullScreenRoute) return;
+    const previousBody = document.body.style.overflow;
+    const previousHtml = document.documentElement.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousBody;
+      document.documentElement.style.overflow = previousHtml;
+    };
+  }, [isFullScreenRoute]);
 
   if (isFullScreenRoute) {
     return (
@@ -21,10 +35,12 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <main className="mt-2 flex min-w-0 w-full max-w-3xl flex-auto flex-col px-4 pb-16 pt-4 sm:px-6 md:mt-8 md:px-8 lg:pb-24">
+    <main className="flex h-dvh w-full max-w-none flex-col overflow-hidden px-4 pb-4 pt-4 sm:px-8 lg:px-12 xl:px-16">
       <Navbar />
-      {children}
-      <Footer />
+      <div className="min-h-0 flex-1">
+        <PagedStage>{children}</PagedStage>
+      </div>
+      <Footer compact />
       <Analytics />
       <SpeedInsights />
     </main>

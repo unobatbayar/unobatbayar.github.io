@@ -243,7 +243,7 @@ export function CyberboltContent() {
         screens={[...page.screens]}
         width={621}
         height={1104}
-        imageClassName="w-full rounded-[1.75rem] border border-term-border bg-[#0096ff]"
+        imageClassName="rounded-[1.75rem] border border-term-border bg-[#0096ff]"
       />
 
       <AppFeatures features={[...page.features]} />

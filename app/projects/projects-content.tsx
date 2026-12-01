@@ -1,5 +1,6 @@
 "use client";
 
+import { ScreenDeck } from "../components/screen-deck";
 import { SectionLabel } from "../components/section-label";
 import { TechIcons } from "../components/tech-icons";
 import {
@@ -122,7 +123,7 @@ function ProjectArticle({
     project.description;
 
   return (
-    <article className="py-4">
+    <article className="py-3">
       <div className="flex gap-3.5">
         <a
           {...linkProps}
@@ -165,45 +166,63 @@ function ProjectArticle({
   );
 }
 
+function ProjectGrid({
+  projects,
+  copy,
+}: {
+  projects: Project[];
+  copy: (typeof projectCopy)[Language];
+}) {
+  return (
+    <div className="grid content-start gap-x-10 sm:grid-cols-2">
+      {projects.map((project) => (
+        <ProjectArticle
+          key={`${project.title}-${project.year}`}
+          project={project}
+          copy={copy}
+        />
+      ))}
+    </div>
+  );
+}
+
 export function ProjectsContent() {
   const { language } = useLanguage();
   const copy = projectCopy[language];
 
   return (
-    <section className="space-y-8">
-      <header className="space-y-2">
-        <p className="cyber-text text-sm">// {copy.label}</p>
-        <h1 className="text-2xl text-term-fg sm:text-3xl">{copy.title}</h1>
-        <p className="max-w-2xl text-sm leading-7 text-term-muted sm:text-base">
-          {copy.intro}
-        </p>
-      </header>
-
-      <section className="space-y-3">
-        <SectionLabel>{copy.professional}</SectionLabel>
-        <div className="divide-y divide-term-border border-t border-term-border">
-          {workProjects.map((project) => (
-            <ProjectArticle
-              key={`${project.title}-${project.year}`}
-              project={project}
-              copy={copy}
-            />
-          ))}
-        </div>
-      </section>
-
-      <section className="space-y-3">
-        <SectionLabel>{copy.personal}</SectionLabel>
-        <div className="divide-y divide-term-border border-t border-term-border">
-          {personalProjects.map((project) => (
-            <ProjectArticle
-              key={`${project.title}-${project.year}`}
-              project={project}
-              copy={copy}
-            />
-          ))}
-        </div>
-      </section>
-    </section>
+    <ScreenDeck
+      kicker={copy.label}
+      title={copy.title}
+      views={[
+        {
+          id: "professional",
+          label: copy.professional,
+          node: (
+            <div className="flex h-full min-h-0 flex-col overflow-hidden">
+              <div className="my-auto">
+              <SectionLabel>{copy.professional}</SectionLabel>
+              <p className="mb-4 max-w-2xl text-sm leading-7 text-term-muted sm:text-base">
+                {copy.intro}
+              </p>
+              <ProjectGrid projects={workProjects} copy={copy} />
+              </div>
+            </div>
+          ),
+        },
+        {
+          id: "personal",
+          label: copy.personal,
+          node: (
+            <div className="flex h-full min-h-0 flex-col overflow-hidden">
+              <div className="my-auto">
+              <SectionLabel>{copy.personal}</SectionLabel>
+              <ProjectGrid projects={personalProjects} copy={copy} />
+              </div>
+            </div>
+          ),
+        },
+      ]}
+    />
   );
 }
