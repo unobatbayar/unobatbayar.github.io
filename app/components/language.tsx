@@ -33,6 +33,10 @@ export const translations = {
     home: {
       given: "Usukhbayar",
       family: "Batbayar",
+      purposeLead:
+        "I spent a large part of my life being selfish. I don't see it that way anymore.",
+      purpose:
+        "My purpose now is to create value for others, to care for them, and to be in their service.",
       galaxyHint: "Each app icon opens one of my apps.",
     },
     landing: {
@@ -90,6 +94,10 @@ export const translations = {
     home: {
       given: "Өсөхбаяр",
       family: "Батбаяр",
+      purposeLead:
+        "Би амьдралынхаа ихэнхийг хувиа хичээж өнгөрөөсөн. Одоо өөрөөр харж байна.",
+      purpose:
+        "Одоо миний зорилго бол бусдад үнэ цэнэ бүтээж, тэднийг халамжилж, тэдэнд үйлчлэх.",
       galaxyHint: "Апп дүрс бүр миний нэг аппыг нээнэ.",
     },
     landing: {
@@ -147,6 +155,10 @@ export const translations = {
     home: {
       given: "ウスフバヤ",
       family: "バトバヤ",
+      purposeLead:
+        "人生のかなりの部分を、自分のことばかり考えて過ごしてきました。今は違います。",
+      purpose:
+        "今の私の目的は、他の人のために価値を生み出し、その人たちを気遣い、仕えることです。",
       galaxyHint: "アプリアイコンを押すとアプリが開きます。",
     },
     landing: {
