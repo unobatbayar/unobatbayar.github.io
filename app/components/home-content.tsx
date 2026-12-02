@@ -13,10 +13,6 @@ export function HomeContent() {
           <span>{t.home.given}</span>
           <span>{t.home.family}</span>
         </h1>
-        <div className="home-purpose">
-          <p>{t.home.purposeLead}</p>
-          <p>{t.home.purpose}</p>
-        </div>
       </div>
       <AppGalaxy />
     </div>

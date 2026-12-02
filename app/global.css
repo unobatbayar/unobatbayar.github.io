@@ -105,42 +105,6 @@ a {
   color: color-mix(in srgb, var(--accent) 62%, white);
 }
 
-.home-purpose {
-  margin-top: clamp(1.05rem, 3.2cqi, 1.7rem);
-  max-width: 34rem;
-  border-left: 2px solid var(--accent);
-  padding-left: 0.85rem;
-}
-
-.home-purpose p {
-  margin: 0;
-  color: var(--muted);
-  font-size: clamp(0.82rem, 2.2cqi, 1rem);
-  line-height: 1.55;
-  letter-spacing: -0.02em;
-  text-wrap: pretty;
-}
-
-.home-purpose p + p {
-  margin-top: 0.7em;
-  color: var(--fg);
-}
-
-@media (max-height: 560px) {
-  .home-name {
-    font-size: clamp(1.85rem, 7.5cqi, 3.4rem);
-  }
-
-  .home-purpose {
-    margin-top: 0.6rem;
-  }
-
-  .home-purpose p {
-    font-size: 0.78rem;
-    line-height: 1.4;
-  }
-}
-
 .prose {
   color: var(--fg);
   font-size: 0.95rem;
