@@ -197,7 +197,7 @@ export function RefillContent() {
 
       <section className="space-y-3">
         <SectionLabel>{t.landing.screens}</SectionLabel>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {page.screens.map((screen) => (
             <img
               key={screen.src}
@@ -205,7 +205,7 @@ export function RefillContent() {
               alt={screen.alt}
               width={1320}
               height={2868}
-              className="h-auto w-full rounded-xl border border-term-border"
+              className="mx-auto h-auto max-h-[min(28dvh,260px)] w-auto max-w-full rounded-xl border border-term-border sm:max-h-[min(62dvh,640px)]"
             />
           ))}
         </div>

@@ -11,6 +11,7 @@ import "./app-galaxy.css";
 type Vec = { x: number; y: number; z: number };
 
 const appIcons: Record<string, string> = {
+  "/flashbackcam": "/projects/icons/flashback-cam.png",
   "/refill": "/projects/icons/refill.png",
   "/flashcardquest": "/projects/icons/jlpt-flashcard-quest.png",
   "/ProgressClock": "/projects/icons/progress-clock.png",
@@ -180,11 +181,18 @@ export function AppGalaxy() {
     if (!stage || !canvas || !context) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const lightMode =
+      window.matchMedia("(pointer: coarse)").matches ||
+      window.matchMedia("(max-width: 768px)").matches;
+    const dotCount = lightMode ? 2000 : dots.length;
+    const activeDots = placed.slice(0, dotCount);
+    const idleYaw = reduce ? 0 : 0.00055;
     const ctx = context;
     let frame = 0;
     let running = false;
     let visible = true;
     let iconSize = 68;
+    let lastTick = performance.now();
 
     const motion = {
       yaw: 0.2,
@@ -245,9 +253,9 @@ export function AppGalaxy() {
       const cy = height / 2;
       const { planet } = layout();
       const reach = 72;
-      for (let index = 0; index < dots.length; index++) {
+      for (let index = 0; index < dotCount; index++) {
         const point = rotate(dots[index]!, yaw, pitch);
-        const dot = placed[index]!;
+        const dot = activeDots[index]!;
         dot.x = cx + point.x * planet;
         dot.y = cy + point.y * planet;
         dot.z = point.z;
@@ -260,15 +268,17 @@ export function AppGalaxy() {
           dot.y += (dy / dist) * push;
         }
       }
-      placed.sort((a, b) => a.z - b.z);
+      activeDots.sort((a, b) => a.z - b.z);
       const coast = Math.max(0.6, planet * 0.0028);
       const border = Math.max(0.4, planet * 0.0016);
-      ctx.filter = `blur(${Math.max(0.55, planet * 0.0022)}px)`;
+      if (!lightMode) {
+        ctx.filter = `blur(${Math.max(0.55, planet * 0.0022)}px)`;
+      }
       strokeBorders(ctx, landRings, yaw, pitch, cx, cy, planet, accent, 0.32, coast);
       strokeBorders(ctx, countryRings, yaw, pitch, cx, cy, planet, accent, 0.18, border);
       ctx.filter = "none";
       ctx.fillStyle = accent;
-      for (const dot of placed) {
+      for (const dot of activeDots) {
         const depth = (dot.z + 1) / 2;
         const size = Math.max(1.05, planet * 0.0085) * (0.7 + depth * 0.55);
         ctx.globalAlpha = 0.42 + depth * 0.5;
@@ -294,26 +304,30 @@ export function AppGalaxy() {
     };
 
     const tick = () => {
+      const now = performance.now();
+      const dt = clamp((now - lastTick) / 16.67, 0.5, 2);
+      lastTick = now;
+
       if (!motion.dragging) {
         const coasting =
           Math.abs(motion.yawVel) > 0.0025 || Math.abs(motion.pitchVel) > 0.002;
         if (reduce) {
-          motion.yawVel *= 0.8;
-          motion.pitchVel *= 0.8;
+          motion.yawVel *= Math.pow(0.8, dt);
+          motion.pitchVel *= Math.pow(0.8, dt);
         } else if (coasting) {
-          const friction = 0.00011;
+          const friction = 0.00011 * dt;
           motion.yawVel -= Math.sign(motion.yawVel) * Math.min(friction, Math.abs(motion.yawVel));
           motion.pitchVel -=
             Math.sign(motion.pitchVel) * Math.min(friction, Math.abs(motion.pitchVel));
         } else {
-          motion.yawVel += (idleYaw - motion.yawVel) * 0.035;
-          motion.pitchVel *= 0.92;
+          motion.yawVel += (idleYaw - motion.yawVel) * (1 - Math.pow(1 - 0.035, dt));
+          motion.pitchVel *= Math.pow(0.92, dt);
         }
-        motion.yaw += motion.yawVel;
-        motion.pitch = clamp(motion.pitch + motion.pitchVel, -0.55, 0.5);
+        motion.yaw += motion.yawVel * dt;
+        motion.pitch = clamp(motion.pitch + motion.pitchVel * dt, -0.55, 0.5);
       }
       if (motion.pointer) {
-        motion.pointer.hot *= 0.9;
+        motion.pointer.hot *= Math.pow(0.9, dt);
         if (motion.pointer.hot < 0.02) motion.pointer = null;
       }
       draw();
@@ -335,6 +349,7 @@ export function AppGalaxy() {
     const start = () => {
       if (running) return;
       running = true;
+      lastTick = performance.now();
       frame = requestAnimationFrame(tick);
     };
 
@@ -349,7 +364,6 @@ export function AppGalaxy() {
 
     let tracking = false;
     const flicks: { yaw: number; pitch: number; t: number }[] = [];
-    const idleYaw = reduce ? 0 : 0.00055;
 
     const rememberFlick = (yaw: number, pitch: number) => {
       const now = performance.now();

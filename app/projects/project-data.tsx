@@ -80,6 +80,14 @@ export const workProjects: Project[] = [
 
 export const personalProjects: Project[] = [
   {
+    title: "Flashback Cam: Retro Digicam",
+    year: 2026,
+    description: "Live retro digicam looks on iPhone.",
+    tools: ["Swift", "SwiftUI", "Xcode"],
+    url: "/flashbackcam",
+    thumbnail: "/projects/icons/flashback-cam.png",
+  },
+  {
     title: "Refill: Home Supplies",
     year: 2026,
     description: "Never forget filters and bulbs.",

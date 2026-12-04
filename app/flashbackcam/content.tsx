@@ -2,7 +2,11 @@
 
 import { SectionLabel } from "../components/section-label";
 import { type Language, useLanguage } from "../components/language";
-import { AppFeatures, AppLegalLinks } from "../components/app-landing";
+import {
+  AppFeatures,
+  AppLegalLinks,
+  AppStoreBadge,
+} from "../components/app-landing";
 
 const APP_STORE = "https://apps.apple.com/app/id6822007874";
 
@@ -12,7 +16,6 @@ const copy = {
     headline: "Flashback Cam: Retro Digicam",
     intro:
       "A retro digicam and film camera for iPhone. Live looks, a date stamp, and a print-develop animation, all on the device. Nothing is uploaded.",
-    comingSoon: "Coming soon on the App Store",
     heroAlt:
       "Flashback Cam on a desk with a silver digicam, film, and prints. Shoot like it's 2005.",
     screens: [
@@ -68,7 +71,6 @@ const copy = {
     headline: "Flashback Cam: Retro Digicam",
     intro:
       "iPhone-д зориулсан retro digicam, film camera. Live look, date stamp, print-develop animation бүгд төхөөрөмж дээр. Юу ч upload хийгдэхгүй.",
-    comingSoon: "App Store дээр удахгүй",
     heroAlt:
       "Flashback Cam, мөнгөн digicam, film, хэвлэмэл зурагтай. Shoot like it's 2005.",
     screens: [
@@ -124,7 +126,6 @@ const copy = {
     headline: "Flashback Cam: Retro Digicam",
     intro:
       "iPhone向けのレトロなデジカメ／フィルムカメラ。ルック、日付スタンプ、プリント現像のアニメーションはすべて端末内。アップロードしません。",
-    comingSoon: "App Storeで近日公開",
     heroAlt:
       "銀色のデジカメ、フィルム、プリントと並んだFlashback Cam。Shoot like it's 2005.",
     screens: [
@@ -189,26 +190,19 @@ export function FlashbackCamContent() {
         <p className="max-w-2xl text-sm leading-7 text-term-muted sm:text-base">
           {page.intro}
         </p>
-        <a
-          href={APP_STORE}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center border border-term-border bg-term-soft px-4 py-3 text-sm text-term-fg transition hover:border-term-accent"
-        >
-          {page.comingSoon}
-        </a>
+        <AppStoreBadge href={APP_STORE} src="/flashbackcam/app-store.svg" />
         <img
           src="/flashbackcam/hero.png"
           alt={page.heroAlt}
           width={2400}
           height={1260}
-          className="h-auto w-full rounded-xl border border-term-border"
+          className="mx-auto h-auto max-h-[min(36dvh,420px)] w-auto max-w-full rounded-xl border border-term-border"
         />
       </section>
 
       <section className="space-y-3">
         <SectionLabel>{t.landing.screens}</SectionLabel>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {page.screens.map((screen) => (
             <img
               key={screen.src}
@@ -216,7 +210,7 @@ export function FlashbackCamContent() {
               alt={screen.alt}
               width={1320}
               height={2868}
-              className="h-auto w-full rounded-xl border border-term-border"
+              className="mx-auto h-auto max-h-[min(28dvh,260px)] w-auto max-w-full rounded-xl border border-term-border sm:max-h-[min(62dvh,640px)]"
             />
           ))}
         </div>

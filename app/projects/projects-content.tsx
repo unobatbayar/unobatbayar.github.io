@@ -30,6 +30,8 @@ const projectCopy = {
       SEQTRAK:
         "Companion app for the SEQTRAK music production studio. Visual control of the hardware.",
       "Simple.mn": "Fintech app for payments and everyday banking in Mongolia.",
+      "Flashback Cam: Retro Digicam":
+        "Live retro digicam looks on iPhone.",
       "Refill: Home Supplies": "Never forget filters and bulbs.",
       "JLPT Flashcard Quest": "Kanji and vocabulary quiz, N5 to N1.",
       "Scanly.mn: Хүнс, гоо сайхан":
@@ -60,6 +62,8 @@ const projectCopy = {
       SEQTRAK:
         "SEQTRAK music production studio-д зориулсан companion app. Hardware-ийг visual байдлаар удирдана.",
       "Simple.mn": "Монгол дахь төлбөр, өдөр тутмын banking-д зориулсан fintech app.",
+      "Flashback Cam: Retro Digicam":
+        "iPhone дээр live retro digicam look.",
       "Refill: Home Supplies": "Шүүлтүүр, чийдэнгээ мартахгүй.",
       "JLPT Flashcard Quest": "JLPT N5-аас N1 хүртэлх канжи, үгийн асуулт.",
       "Scanly.mn: Хүнс, гоо сайхан":
@@ -90,6 +94,8 @@ const projectCopy = {
       SEQTRAK:
         "SEQTRAK music production studioのcompanion app。ハードウェアをvisualに操作。",
       "Simple.mn": "モンゴル向けの決済・日常 banking fintech app。",
+      "Flashback Cam: Retro Digicam":
+        "iPhoneでライブのレトロデジカメルック。",
       "Refill: Home Supplies": "フィルターと電球を忘れない。",
       "JLPT Flashcard Quest": "JLPT N5からN1の漢字・語彙クイズ。",
       "Scanly.mn: Хүнс, гоо сайхан":
@@ -196,6 +202,18 @@ export function ProjectsContent() {
       title={copy.title}
       views={[
         {
+          id: "personal",
+          label: copy.personal,
+          node: (
+            <div className="flex h-full min-h-0 flex-col overflow-hidden">
+              <div className="my-auto">
+              <SectionLabel>{copy.personal}</SectionLabel>
+              <ProjectGrid projects={personalProjects} copy={copy} />
+              </div>
+            </div>
+          ),
+        },
+        {
           id: "professional",
           label: copy.professional,
           node: (
@@ -206,18 +224,6 @@ export function ProjectsContent() {
                 {copy.intro}
               </p>
               <ProjectGrid projects={workProjects} copy={copy} />
-              </div>
-            </div>
-          ),
-        },
-        {
-          id: "personal",
-          label: copy.personal,
-          node: (
-            <div className="flex h-full min-h-0 flex-col overflow-hidden">
-              <div className="my-auto">
-              <SectionLabel>{copy.personal}</SectionLabel>
-              <ProjectGrid projects={personalProjects} copy={copy} />
               </div>
             </div>
           ),

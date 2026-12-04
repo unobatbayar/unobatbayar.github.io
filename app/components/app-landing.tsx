@@ -99,15 +99,15 @@ export function AppScreens({
   return (
     <section className="space-y-3">
       <SectionLabel>{t.landing.screens}</SectionLabel>
-      <div className="grid grid-cols-3 gap-2 sm:gap-4">
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-4">
         {screens.map((screen) => (
-          <figure key={screen.src} className="mx-auto flex max-w-[220px] flex-col items-center sm:max-w-none">
+          <figure key={screen.src} className="mx-auto flex max-w-[260px] flex-col items-center sm:max-w-none">
             <img
               src={screen.src}
               alt={screen.alt}
               width={width}
               height={height}
-              className={`${imageClassName} h-auto max-h-[min(38dvh,500px)] w-auto max-w-full object-contain`}
+              className={`${imageClassName} h-auto max-h-[min(52dvh,560px)] w-auto max-w-full object-contain`}
             />
             <figcaption className="mt-3 text-center text-xs text-term-muted sm:text-sm">
               {screen.label}

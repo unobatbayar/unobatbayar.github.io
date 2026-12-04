@@ -43,13 +43,12 @@ function outerHeight(element: HTMLElement) {
   );
 }
 
-function units(node: HTMLElement, available: number): HTMLElement[] {
-  const kids = elementChildren(node);
-  const height = outerHeight(node);
-  if (kids.length < 2 || height <= available || height * 0.45 <= available) {
-    return [node];
-  }
-  return kids.flatMap((kid) => units(kid, available));
+const MIN_SCALE = 0.72;
+
+function units(node: HTMLElement, _available: number): HTMLElement[] {
+  // One block per top-level section. Screenshot/hero height is capped in CSS;
+  // leftover overflow uses mild scale. Deeper splits create sparse pages.
+  return [node];
 }
 
 function pack(blocks: HTMLElement[], available: number) {
@@ -164,7 +163,7 @@ export function PagedStage({ children }: { children: ReactNode }) {
       host.style.overflow = "hidden";
       host.style.display = "flex";
       host.style.flexDirection = "column";
-      host.style.justifyContent = "center";
+      host.style.justifyContent = "flex-start";
       host.style.minHeight = "0";
       touch(host);
       if (host !== root) {
@@ -187,27 +186,23 @@ export function PagedStage({ children }: { children: ReactNode }) {
         const height = outerHeight(block);
         scalesRef.current.set(
           block,
-          height > available ? Math.max(0.28, (available - 8) / height) : 1
+          height > available ? Math.max(MIN_SCALE, (available - 8) / height) : 1
         );
         block.style.transition = motion
           ? "none"
           : "opacity 420ms ease, transform 420ms ease";
         block.style.transformOrigin = "center top";
-        block.style.alignSelf = "center";
+        block.style.alignSelf = "stretch";
         block.style.width = "100%";
         block.style.flex = "0 0 auto";
         touch(block);
       }
 
       const groups = pack(blocks, available);
-      if (groups.length < 2) {
-        clearInline();
-        publish(1);
-        return;
-      }
-
-      groupsRef.current = groups;
-      publish(groups.length);
+      // Keep the clipped host even for a single page so oversized content
+      // still scales instead of overflowing with nowhere to scroll.
+      groupsRef.current = groups.length > 0 ? groups : [blocks];
+      publish(groupsRef.current.length);
       show(pageRef.current);
     };
 
@@ -254,7 +249,7 @@ export function PagedStage({ children }: { children: ReactNode }) {
       setPage(next);
       window.setTimeout(() => {
         cooling = false;
-      }, 480);
+      }, 360);
     };
 
     const onWheel = (event: WheelEvent) => {
