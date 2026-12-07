@@ -1,6 +1,6 @@
 export const metaData = {
   baseUrl: "https://unobatbayar.github.io/",
-  title: "Usukhbayar Batbayar | Software Engineer",
+  title: "Usukhbayar Batbayar",
   name: "Usukhbayar Batbayar",
   ogImage: "/opengraph-image.png",
   description:
