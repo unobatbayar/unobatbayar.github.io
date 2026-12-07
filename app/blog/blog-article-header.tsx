@@ -33,7 +33,7 @@ export function BlogArticleHeader({
     copy.postCopy[slug as keyof typeof copy.postCopy];
 
   return (
-    <div className="mb-8 border-b border-term-border pb-5">
+    <header className="mb-6 shrink-0 border-b border-term-border pb-5">
       <p className="cyber-text text-sm">// {copy.label}</p>
       <h1 className="title mt-2 text-2xl text-term-fg sm:text-3xl">
         {translatedPost?.title ?? title}
@@ -43,6 +43,6 @@ export function BlogArticleHeader({
           {formatBlogDate(publishedAt, language)}
         </p>
       </div>
-    </div>
+    </header>
   );
 }

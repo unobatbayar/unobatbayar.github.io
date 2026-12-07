@@ -44,10 +44,34 @@ function outerHeight(element: HTMLElement) {
 }
 
 const MIN_SCALE = 0.72;
+const PROSE_MIN_SCALE = 0.92;
 
-function units(node: HTMLElement, _available: number): HTMLElement[] {
-  // One block per top-level section. Screenshot/hero height is capped in CSS;
-  // leftover overflow uses mild scale. Deeper splits create sparse pages.
+function isProseHost(node: HTMLElement) {
+  return (
+    node.tagName === "ARTICLE" ||
+    node.classList.contains("prose") ||
+    Boolean(node.querySelector(":scope > .prose"))
+  );
+}
+
+function isHeading(node: HTMLElement) {
+  return /^H[1-6]$/.test(node.tagName);
+}
+
+function units(node: HTMLElement, available: number): HTMLElement[] {
+  const kids = elementChildren(node).filter(
+    (child) => child.tagName !== "SCRIPT" && outerHeight(child) > 0
+  );
+  const height = outerHeight(node);
+
+  // Long prose must page by child blocks; keeping the whole article intact
+  // leaves a blank title page and crushes body text with scale.
+  if (isProseHost(node) && kids.length >= 2 && height > available * 1.02) {
+    return kids;
+  }
+
+  // App landings / sectioned pages stay one block per top-level section.
+  // Screenshot/hero height is capped in CSS; leftover overflow uses mild scale.
   return [node];
 }
 
@@ -59,9 +83,24 @@ function pack(blocks: HTMLElement[], available: number) {
   for (const block of blocks) {
     const height = Math.min(outerHeight(block), available);
     if (current.length > 0 && used + height > available) {
-      groups.push(current);
-      current = [block];
-      used = height;
+      // Keep a trailing heading with the next page instead of orphaning it.
+      if (current.length > 1 && isHeading(current[current.length - 1])) {
+        const heading = current.pop()!;
+        groups.push(current);
+        current = [heading];
+        used = Math.min(outerHeight(heading), available);
+      } else {
+        groups.push(current);
+        current = [];
+        used = 0;
+      }
+      if (current.length > 0 && used + height > available) {
+        groups.push(current);
+        current = [];
+        used = 0;
+      }
+      current.push(block);
+      used += height;
     } else {
       current.push(block);
       used += height;
@@ -147,8 +186,14 @@ export function PagedStage({ children }: { children: ReactNode }) {
       const header = elementChildren(root).find(
         (child) => child.tagName === "HEADER"
       );
-      const siblings = elementChildren(root).filter((child) => child !== header);
+      const siblings = elementChildren(root).filter(
+        (child) =>
+          child !== header &&
+          child.tagName !== "SCRIPT" &&
+          outerHeight(child) > 0
+      );
       const host = siblings.length === 1 ? siblings[0] : root;
+      const prosePaging = isProseHost(host);
 
       root.style.height = "100%";
       root.style.minHeight = "0";
@@ -181,12 +226,13 @@ export function PagedStage({ children }: { children: ReactNode }) {
         return;
       }
 
+      const floor = prosePaging ? PROSE_MIN_SCALE : MIN_SCALE;
       const motion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       for (const block of blocks) {
         const height = outerHeight(block);
         scalesRef.current.set(
           block,
-          height > available ? Math.max(MIN_SCALE, (available - 8) / height) : 1
+          height > available ? Math.max(floor, (available - 8) / height) : 1
         );
         block.style.transition = motion
           ? "none"

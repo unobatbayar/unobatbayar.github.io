@@ -80,7 +80,7 @@ export default async function Blog({ params }) {
   }
 
   return (
-    <section className="max-w-3xl px-1">
+    <section className="flex h-full min-h-0 w-full max-w-4xl flex-col px-1">
       <script
         type="application/ld+json"
         suppressHydrationWarning
@@ -128,7 +128,7 @@ export default async function Blog({ params }) {
         title={post.metadata.title}
         publishedAt={post.metadata.publishedAt}
       />
-      <article className="prose prose-quoteless max-w-none">
+      <article className="prose prose-quoteless min-h-0 max-w-none flex-1">
         <CustomMDX source={post.content} />
       </article>
     </section>

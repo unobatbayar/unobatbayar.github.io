@@ -184,7 +184,10 @@ export function AppGalaxy() {
     const lightMode =
       window.matchMedia("(pointer: coarse)").matches ||
       window.matchMedia("(max-width: 768px)").matches;
-    const dotCount = lightMode ? 2000 : dots.length;
+    // Rebuild the sphere for mobile — slicing the dense set only keeps the
+    // northern hemisphere and makes the globe look split top/bottom.
+    const sourceDots = lightMode ? sphere(2200) : dots;
+    const dotCount = sourceDots.length;
     const activeDots = placed.slice(0, dotCount);
     const idleYaw = reduce ? 0 : 0.00055;
     const ctx = context;
@@ -254,7 +257,7 @@ export function AppGalaxy() {
       const { planet } = layout();
       const reach = 72;
       for (let index = 0; index < dotCount; index++) {
-        const point = rotate(dots[index]!, yaw, pitch);
+        const point = rotate(sourceDots[index]!, yaw, pitch);
         const dot = activeDots[index]!;
         dot.x = cx + point.x * planet;
         dot.y = cy + point.y * planet;
