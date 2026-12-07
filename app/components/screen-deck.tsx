@@ -29,12 +29,43 @@ export function ScreenDeck({
 
   useEffect(() => {
     indexRef.current = active;
+    const panel = rootRef.current?.querySelector<HTMLElement>(
+      "[data-screen-panel][data-active='true']"
+    );
+    if (!panel) return;
+    panel.scrollTop = 0;
+    for (const node of panel.querySelectorAll<HTMLElement>("*")) {
+      if (node.scrollHeight > node.clientHeight + 1) node.scrollTop = 0;
+    }
   }, [active]);
 
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
     let cooling = false;
+    let edgeCarry = 0;
+
+    const activePanel = () =>
+      root.querySelector<HTMLElement>("[data-screen-panel][data-active='true']");
+
+    const scrollParent = (panel: HTMLElement | null) => {
+      if (!panel) return null;
+      if (panel.scrollHeight > panel.clientHeight + 1) return panel;
+      return (
+        [...panel.querySelectorAll<HTMLElement>("*"), panel].find(
+          (node) => node.scrollHeight > node.clientHeight + 1
+        ) ?? null
+      );
+    };
+
+    const atEdge = (direction: number) => {
+      const scroller = scrollParent(activePanel());
+      if (!scroller) return true;
+      const top = scroller.scrollTop;
+      const bottom = top + scroller.clientHeight;
+      if (direction > 0) return bottom >= scroller.scrollHeight - 8;
+      return top <= 8;
+    };
 
     const go = (direction: number) => {
       if (cooling) return;
@@ -44,6 +75,7 @@ export function ScreenDeck({
       );
       if (next === indexRef.current) return;
       cooling = true;
+      edgeCarry = 0;
       indexRef.current = next;
       setIndex(next);
       window.setTimeout(() => {
@@ -54,8 +86,24 @@ export function ScreenDeck({
     const onWheel = (event: WheelEvent) => {
       if (views.length < 2) return;
       if (Math.abs(event.deltaY) < 12) return;
+      if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+
+      const direction = event.deltaY > 0 ? 1 : -1;
+      if (!atEdge(direction)) {
+        edgeCarry = 0;
+        return;
+      }
+
+      // Require a little extra wheel at the edge so trackpads don't skip
+      // the last rows of a long panel on the same gesture that reaches it.
+      edgeCarry += event.deltaY;
+      if (Math.abs(edgeCarry) < 48) {
+        event.preventDefault();
+        return;
+      }
+
       event.preventDefault();
-      go(event.deltaY > 0 ? 1 : -1);
+      go(direction);
     };
 
     let startY = 0;
@@ -70,7 +118,9 @@ export function ScreenDeck({
       tracking = false;
       const delta = startY - event.clientY;
       if (Math.abs(delta) < 48) return;
-      go(delta > 0 ? 1 : -1);
+      const direction = delta > 0 ? 1 : -1;
+      if (!atEdge(direction)) return;
+      go(direction);
     };
 
     root.addEventListener("wheel", onWheel, { passive: false });
@@ -115,9 +165,11 @@ export function ScreenDeck({
         {views.map((view, viewIndex) => (
           <div
             key={view.id}
+            data-screen-panel
+            data-active={viewIndex === active ? "true" : "false"}
             aria-hidden={viewIndex !== active}
             inert={viewIndex !== active}
-            className="absolute inset-0 overflow-hidden transition duration-500 ease-out"
+            className="absolute inset-0 overflow-y-auto overscroll-y-contain transition duration-500 ease-out"
             style={{
               opacity: viewIndex === active ? 1 : 0,
               transform:

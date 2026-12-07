@@ -192,6 +192,30 @@ function ProjectGrid({
   );
 }
 
+function ProjectSection({
+  label,
+  intro,
+  projects,
+  copy,
+}: {
+  label: string;
+  intro?: string;
+  projects: Project[];
+  copy: (typeof projectCopy)[Language];
+}) {
+  return (
+    <div>
+      <SectionLabel>{label}</SectionLabel>
+      {intro ? (
+        <p className="mb-4 max-w-2xl text-sm leading-7 text-term-muted sm:text-base">
+          {intro}
+        </p>
+      ) : null}
+      <ProjectGrid projects={projects} copy={copy} />
+    </div>
+  );
+}
+
 export function ProjectsContent() {
   const { language } = useLanguage();
   const copy = projectCopy[language];
@@ -205,27 +229,23 @@ export function ProjectsContent() {
           id: "personal",
           label: copy.personal,
           node: (
-            <div className="flex h-full min-h-0 flex-col overflow-hidden">
-              <div className="my-auto">
-              <SectionLabel>{copy.personal}</SectionLabel>
-              <ProjectGrid projects={personalProjects} copy={copy} />
-              </div>
-            </div>
+            <ProjectSection
+              label={copy.personal}
+              projects={personalProjects}
+              copy={copy}
+            />
           ),
         },
         {
           id: "professional",
           label: copy.professional,
           node: (
-            <div className="flex h-full min-h-0 flex-col overflow-hidden">
-              <div className="my-auto">
-              <SectionLabel>{copy.professional}</SectionLabel>
-              <p className="mb-4 max-w-2xl text-sm leading-7 text-term-muted sm:text-base">
-                {copy.intro}
-              </p>
-              <ProjectGrid projects={workProjects} copy={copy} />
-              </div>
-            </div>
+            <ProjectSection
+              label={copy.professional}
+              intro={copy.intro}
+              projects={workProjects}
+              copy={copy}
+            />
           ),
         },
       ]}
