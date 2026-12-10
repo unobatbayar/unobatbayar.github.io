@@ -30,6 +30,7 @@ const projectCopy = {
       SEQTRAK:
         "Companion app for the SEQTRAK music production studio. Visual control of the hardware.",
       "Simple.mn": "Fintech app for payments and everyday banking in Mongolia.",
+      Proportion: "See each expense as a share of income.",
       "Flashback Cam: Retro Digicam":
         "Live retro digicam looks on iPhone.",
       "Refill: Home Supplies": "Never forget filters and bulbs.",
@@ -62,6 +63,7 @@ const projectCopy = {
       SEQTRAK:
         "SEQTRAK music production studio-д зориулсан companion app. Hardware-ийг visual байдлаар удирдана.",
       "Simple.mn": "Монгол дахь төлбөр, өдөр тутмын banking-д зориулсан fintech app.",
+      Proportion: "Зардал бүрийг орлогын хувиар харуулна.",
       "Flashback Cam: Retro Digicam":
         "iPhone дээр live retro digicam look.",
       "Refill: Home Supplies": "Шүүлтүүр, чийдэнгээ мартахгүй.",
@@ -94,6 +96,7 @@ const projectCopy = {
       SEQTRAK:
         "SEQTRAK music production studioのcompanion app。ハードウェアをvisualに操作。",
       "Simple.mn": "モンゴル向けの決済・日常 banking fintech app。",
+      Proportion: "支出を収入に占める割合で表示。",
       "Flashback Cam: Retro Digicam":
         "iPhoneでライブのレトロデジカメルック。",
       "Refill: Home Supplies": "フィルターと電球を忘れない。",

@@ -80,6 +80,14 @@ export const workProjects: Project[] = [
 
 export const personalProjects: Project[] = [
   {
+    title: "Proportion",
+    year: 2026,
+    description: "See each expense as a share of income.",
+    tools: ["Swift", "SwiftUI", "Xcode"],
+    url: "/proportion",
+    thumbnail: "/projects/icons/proportion.svg",
+  },
+  {
     title: "Flashback Cam: Retro Digicam",
     year: 2026,
     description: "Live retro digicam looks on iPhone.",

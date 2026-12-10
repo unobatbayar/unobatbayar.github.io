@@ -11,6 +11,7 @@ import "./app-galaxy.css";
 type Vec = { x: number; y: number; z: number };
 
 const appIcons: Record<string, string> = {
+  "/proportion": "/projects/icons/proportion.svg",
   "/flashbackcam": "/projects/icons/flashback-cam.png",
   "/refill": "/projects/icons/refill.png",
   "/flashcardquest": "/projects/icons/jlpt-flashcard-quest.png",
